@@ -1,0 +1,453 @@
+{{ 'hero-slider.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'hero-slider.js' | asset_url }}" defer="defer"></script>
+
+{%- style -%}
+  #HeroSlider-{{ section.id }} .hero-slider__overlay {
+    opacity: {{ section.settings.image_overlay_opacity | divided_by: 100.0 }};
+  }
+
+  #HeroSlider-{{ section.id }} .hero-slider__heading {
+    color: {{ section.settings.heading_color }};
+    filter: drop-shadow(3px 3px 0px {{ section.settings.heading_shadow_color }});
+  }
+
+  #HeroSlider-{{ section.id }} .hero-slider__text {
+    color: {{ section.settings.text_color }};
+    filter: drop-shadow(2px 2px 0px {{ section.settings.text_shadow_color }});
+  }
+
+  #HeroSlider-{{ section.id }} .hero-slider__button--primary {
+    background: {{ section.settings.primary_button_bg }};
+    color: {{ section.settings.primary_button_text }};
+    border-color: {{ section.settings.primary_button_border }};
+  }
+
+  #HeroSlider-{{ section.id }} .hero-slider__button--primary:hover {
+    background: {{ section.settings.primary_button_bg_hover }};
+    color: {{ section.settings.primary_button_text_hover }};
+    border-color: {{ section.settings.primary_button_border_hover }};
+  }
+
+  #HeroSlider-{{ section.id }} .hero-slider__button--secondary {
+    background: {{ section.settings.secondary_button_bg }};
+    color: {{ section.settings.secondary_button_text }};
+    border-color: {{ section.settings.secondary_button_border }};
+  }
+
+  #HeroSlider-{{ section.id }} .hero-slider__button--secondary:hover {
+    background: {{ section.settings.secondary_button_bg_hover }};
+    color: {{ section.settings.secondary_button_text_hover }};
+    border-color: {{ section.settings.secondary_button_border_hover }};
+  }
+{%- endstyle -%}
+
+<hero-slider
+  class="hero-slider-section color-{{ section.settings.color_scheme }}"
+  data-autoplay="{{ section.settings.enable_autoplay }}"
+  data-autoplay-delay="{{ section.settings.autoplay_delay | times: 1000 }}"
+  data-speed="{{ section.settings.transition_speed }}"
+  data-effect="{{ section.settings.slide_effect }}"
+>
+  <div id="HeroSlider-{{ section.id }}" class="hero-slider">
+    <div class="swiper">
+      <div class="swiper-wrapper">
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when 'slide' -%}
+              <div class="swiper-slide" {{ block.shopify_attributes }}>
+                {%- if block.settings.image != blank -%}
+                  {%- liquid
+                    assign image_height = block.settings.image.width | divided_by: block.settings.image.aspect_ratio
+                    assign fetch_priority = 'auto'
+                    if section.index == 1 and forloop.first
+                      assign fetch_priority = 'high'
+                    endif
+                  -%}
+                  {{
+                    block.settings.image
+                    | image_url: width: 3840
+                    | image_tag:
+                      loading: 'lazy',
+                      width: block.settings.image.width,
+                      height: image_height,
+                      class: 'hero-slider__image',
+                      sizes: '100vw',
+                      widths: '375, 550, 750, 1100, 1500, 1780, 2000, 3000, 3840',
+                      fetchpriority: fetch_priority
+                  }}
+                {%- else -%}
+                  <div
+                    class="hero-slider__image"
+                    style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"
+                  ></div>
+                {%- endif -%}
+
+                <div class="hero-slider__overlay"></div>
+
+                <div class="hero-slider__content">
+                  {%- if block.settings.heading != blank -%}
+                    <h1 class="hero-slider__heading">
+                      {{ block.settings.heading }}
+                    </h1>
+                  {%- endif -%}
+
+                  {%- if block.settings.text != blank -%}
+                    <div class="hero-slider__text">
+                      {{ block.settings.text }}
+                    </div>
+                  {%- endif -%}
+
+                  {%- if block.settings.button_label_1 != blank or block.settings.button_label_2 != blank -%}
+                    <div class="hero-slider__buttons">
+                      {%- if block.settings.button_label_1 != blank -%}
+                        <a
+                          {% if block.settings.button_link_1 == blank %}
+                            role="link" aria-disabled="true"
+                          {% else %}
+                            href="{{ block.settings.button_link_1 }}"
+                          {% endif %}
+                          class="hero-slider__button hero-slider__button--primary"
+                        >
+                          {{ block.settings.button_label_1 | escape }}
+                        </a>
+                      {%- endif -%}
+
+                      {%- if block.settings.button_label_2 != blank -%}
+                        <a
+                          {% if block.settings.button_link_2 == blank %}
+                            role="link" aria-disabled="true"
+                          {% else %}
+                            href="{{ block.settings.button_link_2 }}"
+                          {% endif %}
+                          class="hero-slider__button hero-slider__button--secondary"
+                        >
+                          {{ block.settings.button_label_2 | escape }}
+                        </a>
+                      {%- endif -%}
+                    </div>
+                  {%- endif -%}
+                </div>
+              </div>
+          {%- endcase -%}
+        {%- endfor -%}
+      </div>
+
+      <!-- Navigation -->
+      {%- if section.settings.show_navigation -%}
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-button-next"></div>
+      {%- endif -%}
+
+      <!-- Pagination -->
+      {%- if section.settings.show_pagination -%}
+        <div class="swiper-pagination"></div>
+      {%- endif -%}
+    </div>
+  </div>
+</hero-slider>
+
+{% schema %}
+{
+  "name": "Hero Slider",
+  "tag": "section",
+  "class": "section section-hero-slider",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Slider Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_autoplay",
+      "label": "Enable autoplay",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "autoplay_delay",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "unit": "s",
+      "label": "Autoplay delay",
+      "default": 5
+    },
+    {
+      "type": "range",
+      "id": "transition_speed",
+      "min": 300,
+      "max": 1500,
+      "step": 100,
+      "unit": "ms",
+      "label": "Transition speed",
+      "default": 800
+    },
+    {
+      "type": "select",
+      "id": "slide_effect",
+      "label": "Slide effect",
+      "options": [
+        {
+          "value": "slide",
+          "label": "Slide"
+        },
+        {
+          "value": "fade",
+          "label": "Fade"
+        },
+        {
+          "value": "cube",
+          "label": "Cube"
+        },
+        {
+          "value": "coverflow",
+          "label": "Coverflow"
+        },
+        {
+          "value": "flip",
+          "label": "Flip"
+        }
+      ],
+      "default": "slide"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.header.settings.header__1.content"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_navigation",
+      "label": "Show navigation arrows",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_pagination",
+      "label": "Show pagination dots",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Image Settings"
+    },
+    {
+      "type": "range",
+      "id": "image_overlay_opacity",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "unit": "%",
+      "label": "Image overlay opacity",
+      "info": "Adds a dark overlay to improve text readability",
+      "default": 30
+    },
+    {
+      "type": "header",
+      "content": "Content Colors"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "heading_shadow_color",
+      "label": "Heading shadow color",
+      "default": "rgba(0,0,0,0.3)"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Subtitle color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_shadow_color",
+      "label": "Subtitle shadow color",
+      "default": "rgba(0,0,0,0.3)"
+    },
+    {
+      "type": "header",
+      "content": "Primary Button Colors"
+    },
+    {
+      "type": "color",
+      "id": "primary_button_bg",
+      "label": "Background color",
+      "default": "#2A555D"
+    },
+    {
+      "type": "color",
+      "id": "primary_button_text",
+      "label": "Text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "primary_button_border",
+      "label": "Border color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "primary_button_bg_hover",
+      "label": "Background hover color",
+      "default": "#4D7174"
+    },
+    {
+      "type": "color",
+      "id": "primary_button_text_hover",
+      "label": "Text hover color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "primary_button_border_hover",
+      "label": "Border hover color",
+      "default": "#4D7174"
+    },
+    {
+      "type": "header",
+      "content": "Secondary Button Colors"
+    },
+    {
+      "type": "color",
+      "id": "secondary_button_bg",
+      "label": "Background color",
+      "default": "transparent"
+    },
+    {
+      "type": "color",
+      "id": "secondary_button_text",
+      "label": "Text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "secondary_button_border",
+      "label": "Border color",
+      "default": "rgba(255,255,255,0.95)"
+    },
+    {
+      "type": "color",
+      "id": "secondary_button_bg_hover",
+      "label": "Background hover color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "secondary_button_text_hover",
+      "label": "Text hover color",
+      "default": "#2A555D"
+    },
+    {
+      "type": "color",
+      "id": "secondary_button_border_hover",
+      "label": "Border hover color",
+      "default": "rgba(255,255,255,0.95)"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "Recommended: 1920 x 1080px or larger"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Welcome to Our Store"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "Discover amazing products and exclusive deals"
+        },
+        {
+          "type": "header",
+          "content": "Button 1"
+        },
+        {
+          "type": "text",
+          "id": "button_label_1",
+          "label": "Button 1 label",
+          "default": "Shop Now"
+        },
+        {
+          "type": "url",
+          "id": "button_link_1",
+          "label": "Button 1 link"
+        },
+        {
+          "type": "header",
+          "content": "Button 2"
+        },
+        {
+          "type": "text",
+          "id": "button_label_2",
+          "label": "Button 2 label",
+          "default": "Learn More"
+        },
+        {
+          "type": "url",
+          "id": "button_link_2",
+          "label": "Button 2 link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Slider",
+      "blocks": [
+        {
+          "type": "slide",
+          "settings": {
+            "heading": "Welcome to Our Store",
+            "text": "Discover amazing products and exclusive deals",
+            "button_label_1": "Shop Now",
+            "button_label_2": "Learn More"
+          }
+        },
+        {
+          "type": "slide",
+          "settings": {
+            "heading": "New Collection",
+            "text": "Explore our latest arrivals",
+            "button_label_1": "View Collection",
+            "button_label_2": "Browse All"
+          }
+        },
+        {
+          "type": "slide",
+          "settings": {
+            "heading": "Special Offer",
+            "text": "Save up to 50% on selected items",
+            "button_label_1": "Shop Sale",
+            "button_label_2": "View Deals"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

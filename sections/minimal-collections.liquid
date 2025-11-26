@@ -1,0 +1,228 @@
+<link rel="stylesheet" href="{{ 'minimal-collections.css' | asset_url }}" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="{{ 'minimal-collections.css' | asset_url }}"></noscript>
+
+{%- style -%}
+  .minimal-collections {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+{%- endstyle -%}
+
+<div class="minimal-collections color-{{ section.settings.color_scheme }}">
+  <div class="minimal-collections__container">
+    {%- if section.settings.heading != blank -%}
+      <div class="minimal-collections__header">
+        <h2 class="minimal-collections__heading">{{ section.settings.heading }}</h2>
+        {%- if section.settings.subheading != blank -%}
+          <p class="minimal-collections__subheading">{{ section.settings.subheading }}</p>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <div class="minimal-collections__grid" data-columns="{{ section.settings.columns_desktop }}">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'collection' -%}
+          {%- liquid
+            assign collection = block.settings.collection
+            assign collection_url = collection.url | default: '#'
+            assign collection_title = collection.title | default: block.settings.custom_title | default: 'Collection'
+            assign collection_description = collection.description | default: ''
+            assign products_count = collection.products_count | default: 0
+          -%}
+
+          <div class="minimal-collection-card" {{ block.shopify_attributes }}>
+            <a href="{{ collection_url }}" class="minimal-collection-card__link">
+              <div class="minimal-collection-card__image-wrapper">
+                {%- if collection.featured_image != blank -%}
+                  {{
+                    collection.featured_image
+                    | image_url: width: 800
+                    | image_tag: loading: 'lazy', class: 'minimal-collection-card__image', alt: collection.title
+                  }}
+                {%- elsif collection.products.first.featured_image != blank -%}
+                  {{
+                    collection.products.first.featured_image
+                    | image_url: width: 800
+                    | image_tag: loading: 'lazy', class: 'minimal-collection-card__image', alt: collection.title
+                  }}
+                {%- else -%}
+                  <div class="minimal-collection-card__placeholder">
+                    <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
+                      <rect x="5" y="5" width="50" height="50" rx="4" stroke="currentColor" stroke-width="2"/>
+                      <path d="M15 25L25 35L45 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </div>
+                {%- endif -%}
+
+                {%- if section.settings.show_overlay -%}
+                  <div class="minimal-collection-card__overlay"></div>
+                {%- endif -%}
+              </div>
+
+              <div class="minimal-collection-card__content">
+                {%- if block.settings.custom_title != blank -%}
+                  <h3 class="minimal-collection-card__title">{{ block.settings.custom_title }}</h3>
+                {%- else -%}
+                  <h3 class="minimal-collection-card__title">{{ collection_title }}</h3>
+                {%- endif -%}
+                {%- if block.settings.collection_subtitle -%}
+                  <p class="minimal-collection-card__count">
+                    {{ block.settings.collection_subtitle }}
+                  </p>
+                {%- endif -%}
+              </div>
+            </a>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    {%- if section.settings.button_label != blank -%}
+      <div class="minimal-collections__footer">
+        <a
+          href="{{ section.settings.button_link | default: routes.collections_url }}"
+          class="minimal-collections__button"
+        >
+          {{ section.settings.button_label }}
+          <i class="bi bi-arrow-right-short button-arrow"></i>
+        </a>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Minimal Collections",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Shop by Collection"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Explore our curated collections"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "label": "Columns on desktop",
+      "default": 3
+    },
+    {
+      "type": "checkbox",
+      "id": "show_overlay",
+      "label": "Show image overlay",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_product_count",
+      "label": "Show product count",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Button"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "View All Collections"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 80
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "Collection",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "text",
+          "id": "custom_title",
+          "label": "Custom title",
+          "info": "Overrides collection title"
+        },
+        {
+          "type": "text",
+          "id": "collection_subtitle",
+          "label": "Collection subtitle",
+          "default": "Click to explore this collection and discover more.",
+          "info": "E.g. 'Summer 2024', 'New Arrivals', etc."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Minimal Collections",
+      "blocks": [
+        {
+          "type": "collection"
+        },
+        {
+          "type": "collection"
+        },
+        {
+          "type": "collection"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

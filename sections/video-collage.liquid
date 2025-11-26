@@ -1,0 +1,217 @@
+{{ 'video-collage.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .video-collage-section-{{ section.id }} {
+    padding: {{ section.settings.section_padding }}px !important;
+  }
+  .video-collage-section-{{ section.id }} .video-collage__heading {
+    font-size: {{ section.settings.heading_size }}px;
+    color: {{ section.settings.heading_color }};
+  }
+{%- endstyle -%}
+
+<div
+  id="VideoCollage-{{ section.id }}"
+  class="video-collage-section video-collage-section-{{ section.id }} color-{{ section.settings.color_scheme }}"
+>
+  <div class="video-collage-container">
+    <div class="video-collage__video-wrapper">
+      {%- if section.settings.video_url != blank -%}
+        {%- liquid
+          assign video_id = section.settings.video_url.id
+          assign video_type = section.settings.video_url.type
+        -%}
+
+        <div class="video-collage__video" data-video-type="{{ video_type }}">
+          {%- if video_type == 'youtube' -%}
+            <iframe
+              src="https://www.youtube.com/embed/{{ video_id }}?autoplay=1&mute=1&loop=1&playlist={{ video_id }}&controls=0&rel=0&modestbranding=1"
+              frameborder="0"
+              allow="autoplay; encrypted-media"
+              allowfullscreen
+              loading="lazy"
+            ></iframe>
+          {%- elsif video_type == 'vimeo' -%}
+            <iframe
+              src="https://player.vimeo.com/video/{{ video_id }}?autoplay=1&muted=1&loop=1&background=1&controls=0"
+              frameborder="0"
+              allow="autoplay; fullscreen"
+              allowfullscreen
+              loading="lazy"
+            ></iframe>
+          {%- endif -%}
+        </div>
+      {%- elsif section.settings.cover_image != blank -%}
+        <div class="video-collage__placeholder">
+          {{
+            section.settings.cover_image
+            | image_url: width: 1920
+            | image_tag:
+              loading: 'lazy',
+              class: 'video-collage__placeholder-image',
+              sizes: '100vw',
+              widths: '375, 550, 750, 1100, 1500, 1780, 2000, 3000, 3840'
+          }}
+        </div>
+      {%- else -%}
+        <div
+          class="video-collage__placeholder"
+          style="background: linear-gradient(135deg, rgb(var(--color-foreground)) 0%, rgba(var(--color-foreground), 0.7) 100%);"
+        ></div>
+      {%- endif -%}
+
+      <div
+        class="video-collage__overlay"
+        style="background-color: rgba(0, 0, 0, {{ section.settings.overlay_opacity | divided_by: 100.0 }}); !important"
+      ></div>
+    </div>
+
+    <div class="video-collage__content video-collage__content--{{ section.settings.content_position }}">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="video-collage__heading">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Video Collage",
+  "tag": "section",
+  "class": "section section-video-collage",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Video Settings"
+    },
+    {
+      "type": "video_url",
+      "id": "video_url",
+      "accept": ["youtube", "vimeo"],
+      "label": "Video URL",
+      "placeholder": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+      "info": "Video will autoplay muted and loop automatically"
+    },
+    {
+      "type": "image_picker",
+      "id": "cover_image",
+      "label": "Cover image",
+      "info": "Shown if no video is added"
+    },
+    {
+      "type": "header",
+      "content": "Overlay Settings"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "min": 0,
+      "max": 90,
+      "step": 5,
+      "unit": "%",
+      "label": "Overlay darkness",
+      "default": 40,
+      "info": "Controls the dark overlay opacity over the video"
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "select",
+      "id": "content_position",
+      "label": "Text position",
+      "options": [
+        {
+          "value": "top-left",
+          "label": "Top Left"
+        },
+        {
+          "value": "top-center",
+          "label": "Top Center"
+        },
+        {
+          "value": "top-right",
+          "label": "Top Right"
+        },
+        {
+          "value": "center-left",
+          "label": "Center Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "center-right",
+          "label": "Center Right"
+        },
+        {
+          "value": "bottom-left",
+          "label": "Bottom Left"
+        },
+        {
+          "value": "bottom-center",
+          "label": "Bottom Center"
+        },
+        {
+          "value": "bottom-right",
+          "label": "Bottom Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Experience the Difference"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "min": 24,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Heading size",
+      "default": 72
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Section Spacing"
+    },
+    {
+      "type": "range",
+      "id": "section_padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Section padding",
+      "default": 64,
+      "info": "Padding around the video container"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Video Collage"
+    }
+  ]
+}
+{% endschema %}

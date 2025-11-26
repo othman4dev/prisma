@@ -1,0 +1,50 @@
+{
+  "name": "t:sections.footer.name",
+  "type": "footer",
+  "sections": {
+    "minimal_footer": {
+      "type": "minimal-footer",
+      "blocks": {
+        "menu_1": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Shop",
+            "menu": "main-menu"
+          }
+        },
+        "menu_2": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Support",
+            "menu": "customer-account-main-menu"
+          }
+        },
+        "menu_3": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Company",
+            "menu": "footer"
+          }
+        }
+      },
+      "block_order": [
+        "menu_1",
+        "menu_2",
+        "menu_3"
+      ],
+      "settings": {
+        "brand_description": "Your one-stop shop for quality products and exceptional service.",
+        "show_social": true,
+        "newsletter_enable": true,
+        "newsletter_heading": "Stay Updated",
+        "newsletter_subheading": "Subscribe to get special offers and updates.",
+        "show_payment_icons": true,
+        "margin_top": 80,
+        "color_scheme": "scheme-1"
+      }
+    }
+  },
+  "order": [
+    "minimal_footer"
+  ]
+}

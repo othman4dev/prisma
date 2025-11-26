@@ -1,0 +1,337 @@
+/* ========================================
+   ANIMATED ANNOUNCEMENT BAR
+   Infinite Scrolling Mini Banner
+   ======================================== */
+
+:root {
+  --announcement-height: 36px;
+  --announcement-padding: 0 20px;
+  --announcement-font-size: 13px;
+  --announcement-spacing: 60px;
+}
+
+/* ========================================
+   WRAPPER & CONTAINER
+   ======================================== */
+
+.animated-announcement-bar-wrapper {
+  position: relative;
+  width: 100%;
+  background: rgb(var(--color-background));
+  overflow: hidden;
+  z-index: 2;
+}
+
+.animated-announcement-bar {
+  position: relative;
+  width: 100%;
+  height: var(--announcement-height);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* ========================================
+   SCROLLING TRACK
+   ======================================== */
+
+.animated-announcement-track {
+  display: flex;
+  align-items: center;
+  gap: var(--announcement-spacing);
+  white-space: nowrap;
+  animation: scroll-infinite var(--animation-speed, 30s) linear infinite;
+  will-change: transform;
+}
+
+@keyframes scroll-infinite {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Pause animation on hover (optional) */
+.animated-announcement-bar-wrapper:hover .animated-announcement-track {
+  animation-play-state: paused;
+}
+
+/* ========================================
+   ANNOUNCEMENT ITEMS
+   ======================================== */
+
+.animated-announcement-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: var(--announcement-padding);
+  color: rgb(var(--color-foreground));
+  font-size: var(--announcement-font-size);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.animated-announcement-text {
+  display: inline-block;
+  color: rgb(var(--color-foreground));
+  font-weight: 600;
+}
+
+@keyframes shimmer {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* ========================================
+   ICONS
+   ======================================== */
+
+.animated-announcement-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: rgb(var(--color-foreground));
+  opacity: 0.9;
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animated-announcement-icon svg {
+  width: 16px;
+  height: 16px;
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.3));
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+/* Dot icon variation */
+.animated-announcement-dot {
+  width: 6px;
+  height: 6px;
+  background: rgb(var(--color-foreground));
+  border-radius: 50%;
+  display: inline-block;
+  box-shadow: 0 0 8px rgba(var(--color-foreground), 0.6);
+  animation: pulse-dot 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    box-shadow: 0 0 4px rgba(255, 255, 255, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.8);
+  }
+}
+
+/* ========================================
+   EDGE BLUR EFFECT
+   ======================================== */
+
+.animated-announcement-bar-wrapper.has-blur::before,
+.animated-announcement-bar-wrapper.has-blur::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 100px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.animated-announcement-bar-wrapper.has-blur::before {
+  left: 0;
+  background: linear-gradient(to right, rgb(var(--color-background)) 0%, transparent 100%);
+}
+
+.animated-announcement-bar-wrapper.has-blur::after {
+  right: 0;
+  background: linear-gradient(to left, rgb(var(--color-background)) 0%, transparent 100%);
+}
+
+/* ========================================
+   CREATIVE VARIATIONS
+   ======================================== */
+
+/* Subtle stripe pattern */
+.animated-announcement-bar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 10px,
+    rgba(255, 255, 255, 0.01) 10px,
+    rgba(255, 255, 255, 0.01) 20px
+  );
+  pointer-events: none;
+}
+
+/* Top border accent */
+.animated-announcement-bar-wrapper::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.2) 20%,
+    rgba(255, 255, 255, 0.2) 80%,
+    transparent 100%
+  );
+  z-index: 3;
+}
+
+/* Bottom border accent */
+.animated-announcement-bar-wrapper::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.1) 20%,
+    rgba(255, 255, 255, 0.1) 80%,
+    transparent 100%
+  );
+  z-index: 3;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+
+@media screen and (max-width: 768px) {
+  :root {
+    --announcement-height: 32px;
+    --announcement-font-size: 12px;
+    --announcement-spacing: 50px;
+  }
+
+  .animated-announcement-item {
+    gap: 8px;
+  }
+
+  .animated-announcement-icon svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .animated-announcement-bar-wrapper.has-blur::before,
+  .animated-announcement-bar-wrapper.has-blur::after {
+    width: 60px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  :root {
+    --announcement-height: 28px;
+    --announcement-font-size: 11px;
+    --announcement-spacing: 40px;
+  }
+
+  .animated-announcement-item {
+    padding: 0 10px;
+  }
+
+  .animated-announcement-bar-wrapper.has-blur::before,
+  .animated-announcement-bar-wrapper.has-blur::after {
+    width: 40px;
+  }
+}
+
+/* ========================================
+   ACCESSIBILITY & PERFORMANCE
+   ======================================== */
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .animated-announcement-track {
+    animation-duration: 120s !important;
+  }
+
+  .animated-announcement-icon,
+  .animated-announcement-dot,
+  .animated-announcement-text {
+    animation: none !important;
+  }
+}
+
+/* Focus states for accessibility */
+.animated-announcement-item:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* GPU acceleration for smooth animation */
+.animated-announcement-track {
+  backface-visibility: hidden;
+  perspective: 1000px;
+  transform: translateZ(0);
+}
+
+/* ========================================
+   COLOR SCHEME VARIATIONS (Optional)
+   ======================================== */
+
+/* Dark gradient background */
+.animated-announcement-bar-wrapper.style-gradient {
+  background: linear-gradient(135deg, #000000 0%, #1a1a1a 50%, #000000 100%);
+}
+
+/* Subtle noise texture */
+.animated-announcement-bar-wrapper.style-texture {
+  background: #000000;
+  position: relative;
+}
+
+.animated-announcement-bar-wrapper.style-texture::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+/* High contrast for better readability */
+.animated-announcement-bar-wrapper.high-contrast {
+  --announcement-text: #ffffff;
+  --announcement-bg: #000000;
+}
+
+.animated-announcement-bar-wrapper.high-contrast .animated-announcement-text {
+  -webkit-text-fill-color: #ffffff;
+  background: none;
+}

@@ -1,0 +1,465 @@
+{
+  "sections": {
+    "announcement_bar_animated": {
+      "type": "announcement-bar-animated",
+      "blocks": {
+        "announcement_1": {
+          "type": "announcement",
+          "settings": {
+            "text": "Free Shipping on Orders Over $50",
+            "link": "shopify://collections/all",
+            "show_icon": true,
+            "icon_type": "truck"
+          }
+        },
+        "announcement_2": {
+          "type": "announcement",
+          "settings": {
+            "text": "New Arrivals Every Week",
+            "link": "shopify://collections/all",
+            "show_icon": true,
+            "icon_type": "sparkles"
+          }
+        },
+        "announcement_3": {
+          "type": "announcement",
+          "settings": {
+            "text": "Premium Quality Guaranteed",
+            "link": "",
+            "show_icon": true,
+            "icon_type": "star"
+          }
+        },
+        "announcement_4": {
+          "type": "announcement",
+          "settings": {
+            "text": "24/7 Customer Support",
+            "link": "",
+            "show_icon": true,
+            "icon_type": "heart"
+          }
+        },
+        "announcement_5": {
+          "type": "announcement",
+          "settings": {
+            "text": "Special Offers for VIP Members",
+            "link": "",
+            "show_icon": true,
+            "icon_type": "gift"
+          }
+        }
+      },
+      "block_order": [
+        "announcement_1",
+        "announcement_2",
+        "announcement_3",
+        "announcement_4",
+        "announcement_5"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "animation_speed": 10,
+        "enable_blur": true,
+        "z_index": 10
+      }
+    },
+    "hero_slider": {
+      "type": "hero-slider",
+      "color_scheme": "scheme-3",
+      "blocks": {
+        "slide_1": {
+          "type": "slide",
+          "settings": {
+            "heading": "Discover Premium Quality Products",
+            "subheading": "Curated Collections for Modern Living",
+            "button_label": "Shop Collection",
+            "button_link": "shopify://collections/all",
+            "text_alignment": "center"
+          }
+        },
+        "slide_2": {
+          "type": "slide",
+          "settings": {
+            "heading": "New Season Arrivals",
+            "subheading": "Fresh Styles, Exceptional Value",
+            "button_label": "Explore Now",
+            "button_link": "shopify://collections/all",
+            "text_alignment": "left"
+          }
+        },
+        "slide_3": {
+          "type": "slide",
+          "settings": {
+            "heading": "Limited Time Offer",
+            "subheading": "Up to 50% Off Selected Items",
+            "button_label": "Shop Sale",
+            "button_link": "shopify://collections/all",
+            "text_alignment": "center"
+          }
+        }
+      },
+      "block_order": [
+        "slide_1",
+        "slide_2",
+        "slide_3"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "slide_height": "large",
+        "autoplay": true,
+        "autoplay_speed": 6,
+        "show_arrows": true,
+        "show_dots": true,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "introduction": {
+      "type": "introduction",
+      "blocks": {
+        "feature_1": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "bi-truck",
+            "icon_color": "#2A555D",
+            "feature_title": "Fast Shipping",
+            "feature_text": "Free delivery on all orders over $50. Get your products delivered within 2-5 business days."
+          }
+        },
+        "feature_2": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "bi-shield-check",
+            "icon_color": "#2A555D",
+            "feature_title": "Secure Payment",
+            "feature_text": "Shop with confidence using our secure payment gateway. Your data is protected with SSL encryption."
+          }
+        },
+        "feature_3": {
+          "type": "feature",
+          "settings": {
+            "icon_name": "bi-arrow-clockwise",
+            "icon_color": "#2A555D",
+            "feature_title": "Easy Returns",
+            "feature_text": "Not satisfied? Return any item within 30 days for a full refund. No questions asked."
+          }
+        },
+      },
+      "block_order": [
+        "feature_1",
+        "feature_2",
+        "feature_3"
+      ],
+      "settings": {
+        "color_scheme": "scheme-3",
+        "badge_text": "Why Choose Us",
+        "heading": "Experience Excellence in Every Purchase",
+        "subheading": "Your satisfaction is our top priority",
+        "description": "<p>We're committed to delivering exceptional quality products and outstanding customer service. Join thousands of happy customers who trust us for their shopping needs.</p>",
+        "button_label": "Learn More About Us",
+        "button_link": "shopify://pages/about",
+        "text_alignment": "center",
+        "padding_top": 60,
+        "padding_bottom": 60
+      }
+    },
+    "featured_products_1": {
+      "type": "featured-products",
+      "blocks": {
+        "product_1": {
+          "type": "product",
+          "settings": {
+            "product": "the-collection-snowboard-liquid"
+          }
+        },
+        "product_2": {
+          "type": "product",
+          "settings": {
+            "product": "the-complete-snowboard"
+          }
+        },
+        "product_3": {
+          "type": "product",
+          "settings": {
+            "product": "the-multi-managed-snowboard"
+          }
+        },
+        "product_4": {
+          "type": "product",
+          "settings": {
+            "product": "the-inventory-not-tracked-snowboard"
+          }
+        }
+      },
+      "block_order": [
+        "product_1",
+        "product_2",
+        "product_3",
+        "product_4"
+      ],
+      "settings": {
+        "heading": "Trending Now",
+        "subheading": "Discover our most popular products loved by thousands of customers worldwide",
+        "badge_text": "Best Sellers",
+        "columns_desktop": 4,
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "show_quick_add": true,
+        "button_label": "View All Products",
+        "button_link": "",
+        "color_scheme": "scheme-1",
+        "padding_top": 60,
+        "padding_bottom": 40
+      }
+    },
+    "video_collage": {
+      "type": "video-collage",
+      "settings": {
+        "color_scheme": "scheme-3",
+        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+        "enable_autoplay": true,
+        "enable_loop": true,
+        "enable_mute": true,
+        "show_controls": false,
+        "show_sound_toggle": true,
+        "overlay_opacity": 30,
+        "content_position": "center",
+        "subheading": "Our Story",
+        "heading": "Crafting Excellence Since Day One",
+        "description": "<p>Experience the passion and dedication behind every product. We combine traditional craftsmanship with modern innovation to deliver exceptional quality that stands the test of time.</p>",
+        "button_label": "Learn More",
+        "button_link": "shopify://pages/about",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "minimal_collections": {
+      "type": "minimal-collections",
+      "blocks": {
+        "collection_1": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "title_override": "Summer Collection",
+            "description_override": "Refresh your wardrobe with our latest summer styles"
+          }
+        },
+        "collection_2": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "title_override": "Winter Essentials",
+            "description_override": "Stay warm and stylish this season"
+          }
+        },
+        "collection_3": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "title_override": "Accessories",
+            "description_override": "Complete your look with perfect accessories"
+          }
+        },
+        "collection_4": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "title_override": "Sale Items",
+            "description_override": "Don't miss out on amazing deals"
+          }
+        }
+      },
+      "block_order": [
+        "collection_1",
+        "collection_2",
+        "collection_3",
+        "collection_4"
+      ],
+      "settings": {
+        "heading": "Shop by Collection",
+        "subheading": "Explore our carefully curated collections designed for every style and occasion",
+        "color_scheme": "scheme-2",
+        "columns_desktop": 4,
+        "padding_top": 60,
+        "padding_bottom": 60
+      }
+    },
+    "featured_products_catalog": {
+      "type": "featured-products",
+      "blocks": {
+        "product_1": {
+          "type": "product",
+          "settings": {
+            "product": "the-collection-snowboard-liquid"
+          }
+        },
+        "product_2": {
+          "type": "product",
+          "settings": {
+            "product": "the-complete-snowboard"
+          }
+        },
+        "product_3": {
+          "type": "product",
+          "settings": {
+            "product": "the-multi-managed-snowboard"
+          }
+        },
+        "product_4": {
+          "type": "product",
+          "settings": {
+            "product": "the-inventory-not-tracked-snowboard"
+          }
+        }
+      },
+      "block_order": [
+        "product_1",
+        "product_2",
+        "product_3",
+        "product_4"
+      ],
+      "settings": {
+        "heading": "Shop Our Complete Collection",
+        "subheading": "Explore our full range of premium products crafted with care and attention to detail",
+        "badge_text": "All Products",
+        "collection": "all",
+        "products_to_show": 12,
+        "columns_desktop": 4,
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "color_scheme": "scheme-1",
+        "padding_top": 60,
+        "padding_bottom": 60
+      }
+    },
+    "featured_products_2": {
+      "type": "featured-products",
+      "blocks": {
+        "product_1": {
+          "type": "product",
+          "settings": {
+            "product": "the-collection-snowboard-liquid"
+          }
+        },
+        "product_2": {
+          "type": "product",
+          "settings": {
+            "product": "the-complete-snowboard"
+          }
+        },
+        "product_3": {
+          "type": "product",
+          "settings": {
+            "product": "the-multi-managed-snowboard"
+          }
+        },
+        "product_4": {
+          "type": "product",
+          "settings": {
+            "product": "the-inventory-not-tracked-snowboard"
+          }
+        }
+      },
+      "block_order": [
+        "product_1",
+        "product_2",
+        "product_3",
+        "product_4"
+      ],
+      "settings": {
+        "heading": "New Arrivals",
+        "subheading": "Be the first to discover our latest additions to the collection",
+        "badge_text": "Just In",
+        "collection": "all",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "color_scheme": "scheme-2",
+        "padding_top": 60,
+        "padding_bottom": 60
+      }
+    },
+    "video_collage_2": {
+      "type": "video-collage",
+      "settings": {
+        "color_scheme": "scheme-5",
+        "enable_autoplay": false,
+        "enable_loop": false,
+        "enable_mute": false,
+        "show_controls": true,
+        "show_sound_toggle": false,
+        "overlay_opacity": 40,
+        "content_position": "bottom-left",
+        "subheading": "Customer Experience",
+        "heading": "Why Customers Choose Us",
+        "description": "<p>Join thousands of satisfied customers who trust us for quality products, fast shipping, and exceptional customer service. Your satisfaction is our priority.</p>",
+        "button_label": "Read Reviews",
+        "button_link": "",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "featured_products_3": {
+      "type": "featured-products",
+      "blocks": {
+        "product_1": {
+          "type": "product",
+          "settings": {
+            "product": "the-collection-snowboard-liquid"
+          }
+        },
+        "product_2": {
+          "type": "product",
+          "settings": {
+            "product": "the-complete-snowboard"
+          }
+        },
+        "product_3": {
+          "type": "product",
+          "settings": {
+            "product": "the-multi-managed-snowboard"
+          }
+        },
+        "product_4": {
+          "type": "product",
+          "settings": {
+            "product": "the-inventory-not-tracked-snowboard"
+          }
+        }
+      },
+      "block_order": [
+        "product_1",
+        "product_2",
+        "product_3",
+        "product_4"
+      ],
+      "settings": {
+        "heading": "Customer Favorites",
+        "subheading": "Shop the products our customers can't stop talking about",
+        "badge_text": "Top Rated",
+        "collection": "all",
+        "products_to_show": 8,
+        "columns_desktop": 4,
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "color_scheme": "scheme-1",
+        "padding_top": 60,
+        "padding_bottom": 80
+      }
+    }
+  },
+  "order": [
+    "announcement_bar_animated",
+    "hero_slider",
+    "introduction",
+    "featured_products_1",
+    "video_collage",
+    "minimal_collections",
+    "featured_products_catalog",
+    "featured_products_2",
+    "video_collage_2",
+    "featured_products_3"
+  ]
+}

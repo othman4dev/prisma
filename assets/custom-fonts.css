@@ -1,0 +1,211 @@
+/**
+ * Custom Fonts for Digital Products Store
+ * Modern, tech-forward typography
+ */
+
+/* Import Google Fonts - Modern Digital Product Store Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+/* Import montserrat for hero slider */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap');
+
+/* Override theme fonts with modern digital product fonts */
+:root {
+  --font-heading-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono-family: 'JetBrains Mono', 'Courier New', monospace;
+}
+
+/* Apply to all headings */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.h1,
+.h2,
+.h3,
+.h4,
+.h5,
+.h6,
+.heading,
+.banner__heading,
+.title,
+.product__title,
+.card__heading,
+.collection__title {
+  font-family: var(--font-heading-family) !important;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Apply to body text */
+body,
+p,
+.body,
+.text,
+.rte,
+.product__text,
+.card__information,
+button,
+input,
+textarea,
+select {
+  font-family: var(--font-body-family) !important;
+}
+
+/* Special styling for hero slider to make it pop */
+.hero-slider__heading {
+  font-family: var(--font-heading-family) !important;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.hero-slider__text {
+  font-family: var(--font-body-family) !important;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.hero-slider__button {
+  font-family: var(--font-body-family) !important;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+/* Code and technical elements (for digital products) */
+code,
+pre,
+.code,
+.technical,
+kbd,
+samp {
+  font-family: var(--font-mono-family) !important;
+}
+
+/* Improve readability with optimal font settings */
+body {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: 'kern' 1, 'liga' 1;
+}
+
+/* Heading refinements for digital product aesthetic */
+h1,
+.h1 {
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+h2,
+.h2 {
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+h3,
+.h3 {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+h4,
+.h4,
+h5,
+.h5,
+h6,
+.h6 {
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+/* Button typography */
+.button,
+button[type='submit'],
+.shopify-payment-button__button {
+  font-family: var(--font-body-family) !important;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: none;
+}
+
+/* Product cards - modern look */
+.card__heading,
+.card-wrapper .card__heading {
+  font-family: var(--font-heading-family) !important;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.price {
+  font-family: var(--font-body-family) !important;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* Navigation */
+.header__menu-item,
+.menu-drawer__menu-item,
+nav a {
+  font-family: var(--font-body-family) !important;
+  font-weight: 500;
+  letter-spacing: 0em;
+}
+
+/* Forms - clean and modern */
+input[type='text'],
+input[type='email'],
+input[type='password'],
+input[type='search'],
+input[type='tel'],
+input[type='url'],
+textarea,
+select {
+  font-family: var(--font-body-family) !important;
+  font-weight: 400;
+  letter-spacing: 0em;
+}
+
+/* Product descriptions and rich text */
+.product__description,
+.rte {
+  font-family: var(--font-body-family) !important;
+  font-weight: 400;
+  line-height: 1.7;
+  letter-spacing: -0.005em;
+}
+
+/* Pricing - make it stand out */
+.price__regular,
+.price__sale {
+  font-family: var(--font-body-family) !important;
+  font-weight: 700;
+  font-feature-settings: 'tnum' 1, 'lnum' 1;
+}
+
+/* Badges and labels */
+.badge,
+.card__badge,
+.label {
+  font-family: var(--font-body-family) !important;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-size: 0.75em;
+}
+
+/* Footer */
+.footer__content,
+.footer__heading {
+  font-family: var(--font-body-family) !important;
+}
+
+.footer__heading {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}

@@ -1,0 +1,284 @@
+/* ========================================
+   VIDEO COLLAGE SECTION
+   Overlayed video with text content
+   ======================================== */
+
+.video-collage-section {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 64px;
+}
+
+.video-collage-container {
+  position: relative;
+  width: 100%;
+  height: 80vh;
+  min-height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50px;
+  overflow: hidden;
+}
+
+/* ========================================
+   VIDEO WRAPPER & EMBED
+   ======================================== */
+
+.video-collage__video-wrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.video-collage__video {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.video-collage__video iframe {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100vw;
+  height: 56.25vw; /* 16:9 aspect ratio */
+  min-height: 100vh;
+  min-width: 177.77vh; /* 16:9 aspect ratio */
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.video-collage__placeholder {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.video-collage__placeholder-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* ========================================
+   OVERLAY
+   ======================================== */
+
+.video-collage__overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+}
+
+/* ========================================
+   CONTENT OVERLAY
+   ======================================== */
+
+.video-collage__content {
+  position: absolute;
+  z-index: 3;
+  text-align: center;
+  width: 100%;
+  max-width: 800px;
+  padding: 2rem;
+  animation: fadeInUp 1s ease-out;
+}
+
+/* Content Positioning */
+.video-collage__content--top-left {
+  top: 10%;
+  left: 10%;
+  text-align: left;
+  transform: none;
+}
+
+.video-collage__content--top-center {
+  top: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+}
+
+.video-collage__content--top-right {
+  top: 10%;
+  right: 10%;
+  left: auto;
+  text-align: right;
+  transform: none;
+}
+
+.video-collage__content--center-left {
+  top: 50%;
+  left: 10%;
+  transform: translateY(-50%);
+  text-align: left;
+}
+
+.video-collage__content--center {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.video-collage__content--center-right {
+  top: 50%;
+  right: 10%;
+  left: auto;
+  transform: translateY(-50%);
+  text-align: right;
+}
+
+.video-collage__content--bottom-left {
+  bottom: 10%;
+  top: auto;
+  left: 10%;
+  text-align: left;
+  transform: none;
+}
+
+.video-collage__content--bottom-center {
+  bottom: 10%;
+  top: auto;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+}
+
+.video-collage__content--bottom-right {
+  bottom: 10%;
+  top: auto;
+  right: 10%;
+  left: auto;
+  text-align: right;
+  transform: none;
+}
+
+/* ========================================
+   TEXT ELEMENTS
+   ======================================== */
+
+.video-collage__heading {
+  font-size: 72px;
+  font-weight: 800;
+  line-height: 1.1;
+  margin: 0;
+  letter-spacing: -0.02em;
+  color: rgb(var(--color-foreground));
+  font-family: var(--font-heading-family);
+}
+
+/* ========================================
+   ANIMATIONS
+   ======================================== */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+
+@media screen and (max-width: 989px) {
+  .video-collage-section {
+    padding: 40px;
+  }
+
+  .video-collage-container {
+    height: 70vh;
+    min-height: 450px;
+    border-radius: 35px;
+  }
+
+  .video-collage__heading {
+    font-size: 56px;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .video-collage-section {
+    padding: 20px;
+  }
+
+  .video-collage-container {
+    height: 60vh;
+    min-height: 400px;
+    border-radius: 25px;
+  }
+
+  .video-collage__content {
+    padding: 1.5rem;
+    max-width: 90%;
+  }
+
+  /* Center all content on mobile */
+  .video-collage__content--top-left,
+  .video-collage__content--top-center,
+  .video-collage__content--top-right,
+  .video-collage__content--center-left,
+  .video-collage__content--center,
+  .video-collage__content--center-right,
+  .video-collage__content--bottom-left,
+  .video-collage__content--bottom-center,
+  .video-collage__content--bottom-right {
+    top: 50%;
+    left: 50%;
+    right: auto;
+    bottom: auto;
+    transform: translate(-50%, -50%);
+    text-align: center;
+  }
+
+  .video-collage__heading {
+    font-size: 36px;
+  }
+}
+
+/* ========================================
+   ACCESSIBILITY
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .video-collage__content {
+    animation: none;
+  }
+}
+
+/* ========================================
+   CREATIVE ENHANCEMENTS
+   ======================================== */
+
+/* Vignette effect on video edges */
+.video-collage__video-wrapper::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--color-background);
+  pointer-events: none;
+  z-index: 2;
+}

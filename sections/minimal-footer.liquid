@@ -1,0 +1,319 @@
+<link rel="stylesheet" href="{{ 'minimal-footer.css' | asset_url }}" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="{{ 'minimal-footer.css' | asset_url }}"></noscript>
+
+{%- style -%}
+  #shopify-section-{{ section.id }} {
+    margin-top: {{ section.settings.margin_top }}px;
+  }
+{%- endstyle -%}
+
+<footer class="minimal-footer color-{{ section.settings.color_scheme }}">
+  <div class="minimal-footer__container">
+    {%- comment -%} Main Footer Content {%- endcomment -%}
+    <div class="minimal-footer__main">
+      <div class="minimal-footer__grid">
+        {%- comment -%} Brand Column {%- endcomment -%}
+        <div class="minimal-footer__column minimal-footer__column--brand">
+          {%- if settings.logo != blank -%}
+            <img
+              src="{{ settings.logo | image_url: width: 180 }}"
+              alt="{{ shop.name }}"
+              class="minimal-footer__logo"
+              width="180"
+              height="auto"
+              loading="lazy"
+            >
+          {%- else -%}
+            <h2 class="minimal-footer__brand-name">{{ shop.name }}</h2>
+          {%- endif -%}
+
+          {%- if section.settings.brand_description != blank -%}
+            <p class="minimal-footer__description">{{ section.settings.brand_description }}</p>
+          {%- endif -%}
+
+          {%- if section.settings.show_social -%}
+            <div class="minimal-footer__social">
+              {%- if settings.social_facebook_link != blank -%}
+                <a
+                  href="{{ settings.social_facebook_link }}"
+                  class="minimal-footer__social-link"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Facebook"
+                >
+                  <i class="bi bi-facebook"></i>
+                </a>
+              {%- endif -%}
+              {%- if settings.social_instagram_link != blank -%}
+                <a
+                  href="{{ settings.social_instagram_link }}"
+                  class="minimal-footer__social-link"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Instagram"
+                >
+                  <i class="bi bi-instagram"></i>
+                </a>
+              {%- endif -%}
+              {%- if settings.social_twitter_link != blank -%}
+                <a
+                  href="{{ settings.social_twitter_link }}"
+                  class="minimal-footer__social-link"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Twitter"
+                >
+                  <i class="bi bi-twitter"></i>
+                </a>
+              {%- endif -%}
+              {%- if settings.social_pinterest_link != blank -%}
+                <a
+                  href="{{ settings.social_pinterest_link }}"
+                  class="minimal-footer__social-link"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Pinterest"
+                >
+                  <i class="bi bi-pinterest"></i>
+                </a>
+              {%- endif -%}
+              {%- if settings.social_youtube_link != blank -%}
+                <a
+                  href="{{ settings.social_youtube_link }}"
+                  class="minimal-footer__social-link"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="YouTube"
+                >
+                  <i class="bi bi-youtube"></i>
+                </a>
+              {%- endif -%}
+              {%- if settings.social_tiktok_link != blank -%}
+                <a
+                  href="{{ settings.social_tiktok_link }}"
+                  class="minimal-footer__social-link"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="TikTok"
+                >
+                  <i class="bi bi-tiktok"></i>
+                </a>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        </div>
+
+        {%- comment -%} Dynamic Link Columns {%- endcomment -%}
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'link_list' -%}
+            <div class="minimal-footer__column" {{ block.shopify_attributes }}>
+              {%- if block.settings.heading != blank -%}
+                <h3 class="minimal-footer__heading">{{ block.settings.heading }}</h3>
+              {%- endif -%}
+
+              {%- if block.settings.menu != blank -%}
+                <ul class="minimal-footer__menu">
+                  {%- for link in block.settings.menu.links -%}
+                    <li>
+                      <a href="{{ link.url }}" class="minimal-footer__link">
+                        {{ link.title }}
+                      </a>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+
+        {%- comment -%} Newsletter Column {%- endcomment -%}
+        {%- if section.settings.newsletter_enable -%}
+          <div class="minimal-footer__column minimal-footer__column--newsletter">
+            <h3 class="minimal-footer__heading">{{ section.settings.newsletter_heading | default: 'Stay Updated' }}</h3>
+            <p class="minimal-footer__newsletter-text">
+              {{ section.settings.newsletter_subheading | default: 'Subscribe to get special offers and updates.' }}
+            </p>
+
+            {%- form 'customer', class: 'minimal-footer__newsletter-form' -%}
+              <input type="hidden" name="contact[tags]" value="newsletter">
+              <div class="minimal-footer__newsletter-input-wrapper">
+                <input
+                  type="email"
+                  name="contact[email]"
+                  class="minimal-footer__newsletter-input"
+                  placeholder="Enter your email"
+                  aria-label="Email address"
+                  required
+                >
+                <button type="submit" class="minimal-footer__newsletter-button" aria-label="Subscribe">
+                  <i class="bi bi-arrow-right"></i>
+                </button>
+              </div>
+              {%- if form.posted_successfully? -%}
+                <p class="minimal-footer__newsletter-success">Thanks for subscribing!</p>
+              {%- endif -%}
+            {%- endform -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+
+    {%- comment -%} Footer Bottom {%- endcomment -%}
+    <div class="minimal-footer__bottom">
+      <div class="minimal-footer__bottom-content">
+        <div class="minimal-footer__copyright">
+          <p>
+            &copy; {{ 'now' | date: '%Y' }}
+            {{ shop.name }}. All rights reserved.
+          </p>
+        </div>
+
+        {%- if section.settings.show_payment_icons -%}
+          <div class="minimal-footer__payment">
+            {%- for type in shop.enabled_payment_types -%}
+              <div class="minimal-footer__payment-icon">
+                {{ type | payment_type_svg_tag }}
+              </div>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+
+        <div class="minimal-footer__policies">
+          {%- if shop.privacy_policy -%}
+            <a href="{{ shop.privacy_policy.url }}" class="minimal-footer__policy-link">Privacy Policy</a>
+          {%- endif -%}
+          {%- if shop.terms_of_service -%}
+            <a href="{{ shop.terms_of_service.url }}" class="minimal-footer__policy-link">Terms of Service</a>
+          {%- endif -%}
+          {%- if shop.refund_policy -%}
+            <a href="{{ shop.refund_policy.url }}" class="minimal-footer__policy-link">Refund Policy</a>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Minimal Footer",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Brand"
+    },
+    {
+      "type": "textarea",
+      "id": "brand_description",
+      "label": "Brand description",
+      "default": "Your one-stop shop for quality products and exceptional service."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_social",
+      "label": "Show social media icons",
+      "default": true,
+      "info": "Configure social links in theme settings"
+    },
+    {
+      "type": "header",
+      "content": "Newsletter"
+    },
+    {
+      "type": "checkbox",
+      "id": "newsletter_enable",
+      "label": "Show newsletter signup",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "newsletter_heading",
+      "label": "Newsletter heading",
+      "default": "Stay Updated"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_subheading",
+      "label": "Newsletter subheading",
+      "default": "Subscribe to get special offers and updates."
+    },
+    {
+      "type": "header",
+      "content": "Payment Icons"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payment_icons",
+      "label": "Show payment icons",
+      "default": true,
+      "info": "Payment methods are configured in your payment settings"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Top margin",
+      "default": 80
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "link_list",
+      "name": "Menu",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Quick Links"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Menu",
+          "default": "footer"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "Minimal Footer",
+      "blocks": [
+        {
+          "type": "link_list",
+          "settings": {
+            "heading": "Shop"
+          }
+        },
+        {
+          "type": "link_list",
+          "settings": {
+            "heading": "Support"
+          }
+        },
+        {
+          "type": "link_list",
+          "settings": {
+            "heading": "Company"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

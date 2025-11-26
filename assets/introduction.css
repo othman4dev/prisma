@@ -1,0 +1,404 @@
+/* ========================================
+   STORE INTRODUCTION SECTION
+   Clean, Modern, Attractive Design
+   ======================================== */
+
+/* All colors now use dynamic theme variables from color schemes */
+
+/* ========================================
+   SECTION LAYOUT
+   ======================================== */
+
+.introduction-section {
+  padding: 80px 20px;
+  background: rgb(var(--color-background));
+  position: relative;
+  overflow: hidden;
+}
+
+.introduction-section::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 600px;
+  height: 600px;
+
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.introduction-section::after {
+  content: '';
+  position: absolute;
+  bottom: -40%;
+  left: -15%;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.introduction-section[data-layout='compact'] {
+  padding: 60px 20px;
+}
+
+.introduction-section[data-layout='spacious'] {
+  padding: 120px 20px;
+}
+
+.introduction-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+/* ========================================
+   BADGE
+   ======================================== */
+
+/* .introduction-badge { */
+/* display: inline-block; */
+/* padding: 8px 20px; */
+/* border-radius: 50px; */
+/* font-size: 13px; */
+/* font-weight: 600; */
+/* text-transform: uppercase; */
+/* letter-spacing: 0.05em; */
+/* margin-bottom: 24px; */
+/* animation: fadeInDown 0.6s ease-out; */
+/* } */
+
+.introduction-badge {
+  display: inline-block;
+  padding: 6px 18px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-radius: 40px;
+  margin-bottom: 20px;
+}
+
+.introduction-badge[data-color='yellow'] {
+  background-color: rgb(var(--color-foreground));
+  color: rgb(var(--color-background));
+}
+
+.introduction-badge[data-color='purple'] {
+  background: rgb(var(--color-accent));
+  color: rgb(var(--color-background));
+  box-shadow: 0 4px 12px rgba(var(--color-accent), 0.3);
+}
+
+.introduction-badge[data-color='black'] {
+  background: rgb(var(--color-button));
+  color: rgb(var(--color-button-label));
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* ========================================
+   HEADING & TEXT
+   ======================================== */
+
+.introduction-heading {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 800;
+  line-height: 1.15;
+  color: rgb(var(--color-foreground));
+  margin: 0 0 12px 0;
+  letter-spacing: -0.02em;
+  animation: fadeInUp 0.8s ease-out 0.2s both;
+  position: relative;
+}
+
+.introduction-heading[data-alignment='center'] {
+  text-align: center;
+}
+
+.introduction-heading[data-alignment='left'] {
+  text-align: left;
+}
+
+.introduction-heading[data-alignment='center']::after {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.introduction-subheading {
+  font-size: clamp(1.4rem, 2vw, 1.7rem);
+  font-weight: 500;
+  color: rgb(var(--color-foreground));
+  margin: 0 0 32px 0;
+  line-height: 1.5;
+  animation: fadeInUp 0.8s ease-out 0.3s both;
+  text-decoration: underline;
+  text-decoration-color: rgb(var(--color-accent));
+}
+
+.introduction-subheading[data-alignment='center'] {
+  text-align: center;
+}
+
+.introduction-subheading[data-alignment='left'] {
+  text-align: left;
+}
+
+.introduction-description {
+  font-size: 18px;
+  line-height: 1.8;
+  color: rgba(var(--color-foreground), 0.7);
+  margin: 0 0 40px 0;
+  animation: fadeInUp 0.8s ease-out 0.4s both;
+}
+
+.introduction-description[data-alignment='center'] {
+  text-align: center;
+}
+
+.introduction-description[data-alignment='left'] {
+  text-align: left;
+}
+
+.introduction-description p {
+  margin: 0 0 16px 0;
+}
+
+.introduction-description p:last-child {
+  margin-bottom: 0;
+}
+
+/* ========================================
+   FEATURES
+   ======================================== */
+
+.introduction-features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 32px;
+  animation: fadeInUp 0.8s ease-out 0.6s both;
+}
+
+.introduction-feature {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 20px;
+  padding: 28px;
+  background: rgb(var(--color-background));
+  border-radius: 16px;
+  border: 2px solid transparent;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(var(--color-foreground), 0.1);
+}
+/*  */
+/* .introduction-feature::before { */
+/* content: ''; */
+/* position: absolute; */
+/* top: 0; */
+/* left: 0; */
+/* width: 4px; */
+/* height: 0; */
+/* background-color: var(--intro-yellow); */
+/* transition: height 0.3s ease; */
+/* } */
+
+.introduction-feature:hover {
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  border-color: rgb(var(--color-foreground));
+}
+
+.feature_link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+.introduction-feature:hover .introduction-feature-title {
+  text-decoration: underline;
+  text-decoration-color: rgb(var(--color-accent));
+  text-decoration-thickness: 2px;
+}
+.introduction-feature:hover .introduction-feature-icon {
+  border: solid 1.5px rgb(var(--color-foreground));
+}
+
+.introduction-feature-icon {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  border-radius: 102px;
+  background-color: rgb(var(--color-background));
+}
+
+/* .introduction-feature-icon[data-color='yellow'] { */
+/* background: rgba(254, 238, 0, 0.15); */
+/* color: var(--intro-black); */
+/* } */
+/*  */
+/* .introduction-feature-icon[data-color='purple'] { */
+/* background: rgba(139, 92, 246, 0.15); */
+/* color: var(--intro-purple); */
+/* } */
+/*  */
+/* .introduction-feature-icon[data-color='black'] { */
+/* background: rgba(26, 26, 26, 0.08); */
+/* color: var(--intro-black); */
+/* } */
+
+/* .introduction-feature:hover .introduction-feature-icon { */
+/* transform: scale(1.1) rotate(5deg); */
+/* } */
+
+.introduction-feature-content {
+  flex: 1;
+}
+
+.introduction-feature-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: rgb(var(--color-foreground));
+  margin: 0 0 8px 0;
+  line-height: 1.3;
+}
+
+.introduction-feature-text {
+  font-size: 15px;
+  color: rgba(var(--color-foreground), 0.7);
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* ========================================
+   ANIMATIONS
+   ======================================== */
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+
+@media (max-width: 768px) {
+  .introduction-section {
+    padding: 60px 20px;
+  }
+
+  .introduction-section[data-layout='spacious'] {
+    padding: 80px 20px;
+  }
+
+  .introduction-heading {
+    font-size: clamp(2rem, 6vw, 3rem);
+  }
+
+  .introduction-description {
+    font-size: 16px;
+  }
+
+  .introduction-features {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .introduction-feature {
+    padding: 20px;
+  }
+
+  .introduction-feature-icon {
+    width: 48px;
+    height: 48px;
+    font-size: 24px;
+  }
+
+  .introduction-button {
+    padding: 14px 28px;
+    font-size: 15px;
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .introduction-section {
+    padding: 40px 16px;
+  }
+
+  .introduction-heading {
+    margin-bottom: 16px;
+  }
+
+  .introduction-heading::after {
+    width: 60px;
+    height: 4px;
+    margin-top: 16px;
+  }
+
+  .introduction-subheading {
+    margin-bottom: 24px;
+  }
+
+  .introduction-description {
+    margin-bottom: 32px;
+  }
+
+  .introduction-button-wrapper {
+    margin-bottom: 40px;
+  }
+}
+
+/* ========================================
+   ACCESSIBILITY
+   ======================================== */
+
+.introduction-button:focus-visible {
+  outline: 3px solid rgb(var(--color-accent));
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .introduction-badge,
+  .introduction-heading,
+  .introduction-subheading,
+  .introduction-description,
+  .introduction-button-wrapper,
+  .introduction-features {
+    animation: none;
+  }
+
+  .introduction-button,
+  .introduction-feature,
+  .introduction-feature-icon {
+    transition: none;
+  }
+}

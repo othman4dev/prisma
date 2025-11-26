@@ -1,0 +1,278 @@
+<link rel="stylesheet" href="{{ 'introduction.css' | asset_url }}" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="{{ 'introduction.css' | asset_url }}"></noscript>
+
+<div
+  class="introduction-section color-{{ section.settings.color_scheme }}"
+  data-layout="{{ section.settings.layout_style }}"
+>
+  <div class="introduction-container">
+    {%- if section.settings.show_badge and section.settings.badge_text != blank -%}
+      <div class="introduction-badge" data-color="{{ section.settings.badge_color }}">
+        {{ section.settings.badge_text }}
+      </div>
+    {%- endif -%}
+
+    {%- if section.settings.heading != blank -%}
+      <h2 class="introduction-heading" data-alignment="{{ section.settings.text_alignment }}">
+        {{ section.settings.heading }}
+      </h2>
+    {%- endif -%}
+
+    {%- if section.settings.subheading != blank -%}
+      <p class="introduction-subheading" data-alignment="{{ section.settings.text_alignment }}">
+        {{ section.settings.subheading }}
+      </p>
+    {%- endif -%}
+
+    {%- if section.settings.description != blank -%}
+      <div class="introduction-description" data-alignment="{{ section.settings.text_alignment }}">
+        {{ section.settings.description }}
+      </div>
+    {%- endif -%}
+
+    {%- if section.settings.show_features -%}
+      <div class="introduction-features">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'feature' -%}
+            <div class="introduction-feature" {{ block.shopify_attributes }}>
+              {%- if block.settings.icon != blank -%}
+                <div class="introduction-feature-icon" data-color="{{ block.settings.icon_color }}">
+                  {{ block.settings.icon }}
+                </div>
+              {%- endif -%}
+              <div class="introduction-feature-content">
+                {%- if block.settings.feature_title != blank -%}
+                  <h3 class="introduction-feature-title">{{ block.settings.feature_title }}</h3>
+                {%- endif -%}
+                {%- if block.settings.feature_text != blank -%}
+                  <p class="introduction-feature-text">{{ block.settings.feature_text }}</p>
+                {%- endif -%}
+              </div>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    {% comment %}
+      {%- if section.settings.button_label != blank -%}
+        <div class="introduction-button-wrapper" data-alignment="{{ section.settings.text_alignment }}">
+          <a
+            href="{{ section.settings.button_link | default: '#' }}"
+            class="introduction-button"
+            data-style="{{ section.settings.button_style }}"
+          >
+            {{ section.settings.button_label }}
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" class="introduction-button-icon">
+              <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      {%- endif -%}
+    {% endcomment %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Store Introduction",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Badge"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_badge",
+      "label": "Show badge",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Badge text",
+      "default": "About Us"
+    },
+    {
+      "type": "select",
+      "id": "badge_color",
+      "label": "Badge color",
+      "options": [
+        {
+          "value": "yellow",
+          "label": "Default"
+        },
+        {
+          "value": "purple",
+          "label": "Accent"
+        },
+        {
+          "value": "black",
+          "label": "Contrast"
+        }
+      ],
+      "default": "purple"
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Welcome to Our Store"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Where Quality Meets Passion"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>We're more than just a store—we're a community of passionate individuals dedicated to bringing you the finest products and exceptional service. Our journey began with a simple mission: to create meaningful connections through quality and authenticity.</p>"
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "Text alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "header",
+      "content": "Features"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_features",
+      "label": "Show feature highlights",
+      "default": true,
+      "info": "Add feature blocks below"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "layout_style",
+      "label": "Layout style",
+      "options": [
+        {
+          "value": "standard",
+          "label": "Standard"
+        },
+        {
+          "value": "compact",
+          "label": "Compact"
+        },
+        {
+          "value": "spacious",
+          "label": "Spacious"
+        }
+      ],
+      "default": "standard"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature Highlight",
+      "settings": [
+        {
+          "type": "text",
+          "id": "icon",
+          "label": "Icon/Emoji",
+          "default": "⚡",
+          "info": "Add an emoji or text symbol"
+        },
+        {
+          "type": "select",
+          "id": "icon_color",
+          "label": "Icon color",
+          "options": [
+            {
+              "value": "yellow",
+              "label": "Yellow"
+            },
+            {
+              "value": "purple",
+              "label": "Purple"
+            },
+            {
+              "value": "black",
+              "label": "Black"
+            }
+          ],
+          "default": "purple"
+        },
+        {
+          "type": "text",
+          "id": "feature_title",
+          "label": "Title",
+          "default": "Fast Shipping"
+        },
+        {
+          "type": "text",
+          "id": "feature_text",
+          "label": "Description",
+          "default": "Get your orders delivered quickly and safely"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Store Introduction",
+      "blocks": [
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "⚡",
+            "icon_color": "yellow",
+            "feature_title": "Fast Shipping",
+            "feature_text": "Quick and reliable delivery"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "💎",
+            "icon_color": "purple",
+            "feature_title": "Premium Quality",
+            "feature_text": "Only the best products"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "🎯",
+            "icon_color": "yellow",
+            "feature_title": "Customer Focus",
+            "feature_text": "Your satisfaction is our priority"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

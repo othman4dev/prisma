@@ -1,0 +1,584 @@
+<link rel="stylesheet" href="{{ 'high-fashion-collage.css' | asset_url }}" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="{{ 'high-fashion-collage.css' | asset_url }}"></noscript>
+
+{%- style -%}
+  .hf-collage__container {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+{%- endstyle -%}
+
+<div class="hf-collage color-{{ section.settings.color_scheme }}">
+  <div class="hf-collage__container">
+    {%- if section.settings.heading != blank or section.settings.subheading != blank -%}
+      <div class="hf-collage__header">
+        {%- if section.settings.badge_text != blank -%}
+          <div class="hf-collage__badge">{{ section.settings.badge_text }}</div>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="hf-collage__heading">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+        {%- if section.settings.subheading != blank -%}
+          <p class="hf-collage__subheading">{{ section.settings.subheading }}</p>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <div class="hf-collage__grid" data-layout="editorial">
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'image' -%}
+            <div class="hf-collage__item hf-collage__item--{{ block.settings.size }}" {{ block.shopify_attributes }}>
+              <div class="hf-collage-card hf-collage-card--image">
+                {%- if block.settings.link != blank -%}
+                  <a href="{{ block.settings.link }}" class="hf-collage-card__link">
+                {%- endif -%}
+
+                <div class="hf-collage-card__media">
+                  {%- if block.settings.image != blank -%}
+                    {{
+                      block.settings.image
+                      | image_url: width: 1600
+                      | image_tag: loading: 'lazy', class: 'hf-collage-card__image', alt: block.settings.image.alt
+                      | default: block.settings.heading
+                    }}
+                  {%- else -%}
+                    <div class="hf-collage-card__placeholder">
+                      {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+                    </div>
+                  {%- endif -%}
+
+                  {%- if block.settings.overlay_opacity > 0 -%}
+                    <div
+                      class="hf-collage-card__overlay"
+                      style="opacity: {{ block.settings.overlay_opacity | divided_by: 100.0 }};"
+                    ></div>
+                  {%- endif -%}
+                </div>
+
+                {%- if block.settings.heading != blank or block.settings.text != blank -%}
+                  <div class="hf-collage-card__content hf-collage-card__content--{{ block.settings.text_position }}">
+                    {%- if block.settings.heading != blank -%}
+                      <h3 class="hf-collage-card__title">{{ block.settings.heading }}</h3>
+                    {%- endif -%}
+                    {%- if block.settings.text != blank -%}
+                      <p class="hf-collage-card__text">{{ block.settings.text }}</p>
+                    {%- endif -%}
+                  </div>
+                {%- endif -%}
+
+                {%- if block.settings.link != blank -%}
+                  </a>
+                {%- endif -%}
+              </div>
+            </div>
+
+          {%- when 'video' -%}
+            <div class="hf-collage__item hf-collage__item--{{ block.settings.size }}" {{ block.shopify_attributes }}>
+              <div class="hf-collage-card hf-collage-card--video">
+                <div class="hf-collage-card__media">
+                  {%- if block.settings.video_url != blank -%}
+                    <div class="hf-collage-video">
+                      <button class="hf-collage-video__poster" data-video-id="{{ block.id }}">
+                        {%- if block.settings.cover_image != blank -%}
+                          {{
+                            block.settings.cover_image
+                            | image_url: width: 1600
+                            | image_tag:
+                              loading: 'lazy',
+                              class: 'hf-collage-card__image',
+                              alt: block.settings.cover_image.alt
+                            | default: 'Video'
+                          }}
+                        {%- else -%}
+                          <div class="hf-collage-card__placeholder">
+                            {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                          </div>
+                        {%- endif -%}
+
+                        <div class="hf-collage-video__play-button">
+                          <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+                            <circle cx="40" cy="40" r="40" fill="currentColor"/>
+                            <path d="M32 26L56 40L32 54V26Z" fill="white"/>
+                          </svg>
+                        </div>
+                      </button>
+
+                      <div class="hf-collage-video__modal" id="video-modal-{{ block.id }}" style="display: none;">
+                        <button class="hf-collage-video__close" data-close-video="{{ block.id }}">
+                          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                          </svg>
+                        </button>
+                        <div class="hf-collage-video__wrapper">
+                          {%- if block.settings.video_url.type == 'youtube' -%}
+                            <iframe
+                              data-src="https://www.youtube.com/embed/{{ block.settings.video_url.id }}?autoplay=1"
+                              allow="autoplay; encrypted-media"
+                              allowfullscreen
+                            ></iframe>
+                          {%- elsif block.settings.video_url.type == 'vimeo' -%}
+                            <iframe
+                              data-src="https://player.vimeo.com/video/{{ block.settings.video_url.id }}?autoplay=1"
+                              allow="autoplay; encrypted-media"
+                              allowfullscreen
+                            ></iframe>
+                          {%- endif -%}
+                        </div>
+                      </div>
+                    </div>
+                  {%- else -%}
+                    <div class="hf-collage-card__placeholder">
+                      {{ 'lifestyle-2' | placeholder_svg_tag: 'placeholder-svg' }}
+                    </div>
+                  {%- endif -%}
+                </div>
+
+                {%- if block.settings.heading != blank or block.settings.text != blank -%}
+                  <div class="hf-collage-card__content hf-collage-card__content--{{ block.settings.text_position }}">
+                    {%- if block.settings.heading != blank -%}
+                      <h3 class="hf-collage-card__title">{{ block.settings.heading }}</h3>
+                    {%- endif -%}
+                    {%- if block.settings.text != blank -%}
+                      <p class="hf-collage-card__text">{{ block.settings.text }}</p>
+                    {%- endif -%}
+                  </div>
+                {%- endif -%}
+              </div>
+            </div>
+
+          {%- when 'text' -%}
+            <div class="hf-collage__item hf-collage__item--{{ block.settings.size }}" {{ block.shopify_attributes }}>
+              <div class="hf-collage-card hf-collage-card--text">
+                <div class="hf-collage-text-card">
+                  {%- if block.settings.icon != 'none' -%}
+                    <div class="hf-collage-text-card__icon">
+                      {%- case block.settings.icon -%}
+                        {%- when 'star' -%}
+                          <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                            <path d="M20 2L25.854 13.854L38 16L29 24.708L31.416 36.854L20 30.708L8.584 36.854L11 24.708L2 16L14.146 13.854L20 2Z" stroke="currentColor" stroke-width="2"/>
+                          </svg>
+                        {%- when 'heart' -%}
+                          <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                            <path d="M35 13C35 7.477 30.523 3 25 3C22.232 3 19.735 4.269 18 6.25C16.265 4.269 13.768 3 11 3C5.477 3 1 7.477 1 13C1 24.396 18 37 18 37C18 37 35 24.396 35 13Z" stroke="currentColor" stroke-width="2"/>
+                          </svg>
+                        {%- when 'diamond' -%}
+                          <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                            <path d="M20 4L32 12L20 36L8 12L20 4Z" stroke="currentColor" stroke-width="2"/>
+                            <path d="M8 12L32 12" stroke="currentColor" stroke-width="2"/>
+                          </svg>
+                      {%- endcase -%}
+                    </div>
+                  {%- endif -%}
+
+                  {%- if block.settings.heading != blank -%}
+                    <h3 class="hf-collage-text-card__heading">{{ block.settings.heading }}</h3>
+                  {%- endif -%}
+                  {%- if block.settings.text != blank -%}
+                    <p class="hf-collage-text-card__text">{{ block.settings.text }}</p>
+                  {%- endif -%}
+
+                  {%- if block.settings.button_label != blank -%}
+                    <a href="{{ block.settings.button_link | default: '#' }}" class="hf-collage-text-card__button">
+                      {{ block.settings.button_label }}
+                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                      </svg>
+                    </a>
+                  {%- endif -%}
+                </div>
+              </div>
+            </div>
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    // Video modal functionality
+    const videoPosterButtons = document.querySelectorAll('.hf-collage-video__poster');
+    const videoCloseButtons = document.querySelectorAll('.hf-collage-video__close');
+
+    videoPosterButtons.forEach((button) => {
+      button.addEventListener('click', function () {
+        const videoId = this.dataset.videoId;
+        const modal = document.getElementById('video-modal-' + videoId);
+        const iframe = modal.querySelector('iframe');
+
+        if (modal && iframe) {
+          modal.style.display = 'flex';
+          iframe.src = iframe.dataset.src;
+          document.body.style.overflow = 'hidden';
+        }
+      });
+    });
+
+    videoCloseButtons.forEach((button) => {
+      button.addEventListener('click', function () {
+        const videoId = this.dataset.closeVideo;
+        const modal = document.getElementById('video-modal-' + videoId);
+        const iframe = modal.querySelector('iframe');
+
+        if (modal && iframe) {
+          modal.style.display = 'none';
+          iframe.src = '';
+          document.body.style.overflow = '';
+        }
+      });
+    });
+
+    // Close on backdrop click
+    document.querySelectorAll('.hf-collage-video__modal').forEach((modal) => {
+      modal.addEventListener('click', function (e) {
+        if (e.target === this) {
+          const iframe = this.querySelector('iframe');
+          this.style.display = 'none';
+          iframe.src = '';
+          document.body.style.overflow = '';
+        }
+      });
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "High Fashion Collage",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Section Header"
+    },
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Badge text",
+      "default": "Editorial"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "High Fashion Collage"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "A curated multimedia experience"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 80
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "name": "Image Block",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "select",
+          "id": "size",
+          "label": "Block size",
+          "options": [
+            {
+              "value": "small",
+              "label": "Small"
+            },
+            {
+              "value": "medium",
+              "label": "Medium"
+            },
+            {
+              "value": "large",
+              "label": "Large"
+            },
+            {
+              "value": "xlarge",
+              "label": "Extra Large"
+            }
+          ],
+          "default": "medium"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text"
+        },
+        {
+          "type": "select",
+          "id": "text_position",
+          "label": "Text position",
+          "options": [
+            {
+              "value": "top-left",
+              "label": "Top Left"
+            },
+            {
+              "value": "top-right",
+              "label": "Top Right"
+            },
+            {
+              "value": "bottom-left",
+              "label": "Bottom Left"
+            },
+            {
+              "value": "bottom-right",
+              "label": "Bottom Right"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            }
+          ],
+          "default": "bottom-left"
+        },
+        {
+          "type": "range",
+          "id": "overlay_opacity",
+          "min": 0,
+          "max": 80,
+          "step": 5,
+          "unit": "%",
+          "label": "Overlay opacity",
+          "default": 30
+        }
+      ]
+    },
+    {
+      "type": "video",
+      "name": "Video Block",
+      "settings": [
+        {
+          "type": "video_url",
+          "id": "video_url",
+          "accept": ["youtube", "vimeo"],
+          "label": "Video URL",
+          "placeholder": "https://www.youtube.com/watch?v=_9VUPq3SxOc"
+        },
+        {
+          "type": "image_picker",
+          "id": "cover_image",
+          "label": "Cover image"
+        },
+        {
+          "type": "select",
+          "id": "size",
+          "label": "Block size",
+          "options": [
+            {
+              "value": "small",
+              "label": "Small"
+            },
+            {
+              "value": "medium",
+              "label": "Medium"
+            },
+            {
+              "value": "large",
+              "label": "Large"
+            },
+            {
+              "value": "xlarge",
+              "label": "Extra Large"
+            }
+          ],
+          "default": "large"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text"
+        },
+        {
+          "type": "select",
+          "id": "text_position",
+          "label": "Text position",
+          "options": [
+            {
+              "value": "top-left",
+              "label": "Top Left"
+            },
+            {
+              "value": "top-right",
+              "label": "Top Right"
+            },
+            {
+              "value": "bottom-left",
+              "label": "Bottom Left"
+            },
+            {
+              "value": "bottom-right",
+              "label": "Bottom Right"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            }
+          ],
+          "default": "bottom-left"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Text Block",
+      "settings": [
+        {
+          "type": "select",
+          "id": "size",
+          "label": "Block size",
+          "options": [
+            {
+              "value": "small",
+              "label": "Small"
+            },
+            {
+              "value": "medium",
+              "label": "Medium"
+            },
+            {
+              "value": "large",
+              "label": "Large"
+            }
+          ],
+          "default": "medium"
+        },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "star",
+              "label": "Star"
+            },
+            {
+              "value": "heart",
+              "label": "Heart"
+            },
+            {
+              "value": "diamond",
+              "label": "Diamond"
+            }
+          ],
+          "default": "none"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Crafted Excellence"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "default": "Discover the intersection of artistry and precision"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button label"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button link"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "High Fashion Collage",
+      "blocks": [
+        {
+          "type": "image",
+          "settings": {
+            "size": "large"
+          }
+        },
+        {
+          "type": "text",
+          "settings": {
+            "size": "medium"
+          }
+        },
+        {
+          "type": "image",
+          "settings": {
+            "size": "medium"
+          }
+        },
+        {
+          "type": "video",
+          "settings": {
+            "size": "large"
+          }
+        },
+        {
+          "type": "image",
+          "settings": {
+            "size": "small"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
