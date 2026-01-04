@@ -2,11 +2,17 @@
 
 {%- style -%}
   .video-collage-section-{{ section.id }} {
-    padding: {{ section.settings.section_padding }}px !important;
+    /* Responsive padding: scales from ~30% of setting on mobile to full value on desktop */
+    padding: clamp({{ section.settings.section_padding | times: 0.3 | round }}px, {{ section.settings.section_padding | times: 0.05 }}vw + {{ section.settings.section_padding | times: 0.25 }}px, {{ section.settings.section_padding }}px) !important;
+    --border-radius: clamp({{ section.settings.border_radius | times: 0.35 | round }}px, {{ section.settings.border_radius | times: 0.05 }}vw + {{ section.settings.border_radius | times: 0.3 }}px, {{ section.settings.border_radius }}px);
   }
   .video-collage-section-{{ section.id }} .video-collage__heading {
-    font-size: {{ section.settings.heading_size }}px;
+    /* Responsive heading: scales from ~50% of setting on mobile to full value on desktop */
+    font-size: clamp({{ section.settings.heading_size | times: 0.5 | round }}px, {{ section.settings.heading_size | times: 0.04 }}vw + {{ section.settings.heading_size | times: 0.35 }}px, {{ section.settings.heading_size }}px);
     color: {{ section.settings.heading_color }};
+  }
+  .video-collage-section-{{ section.id }} .video-collage-container {
+    border-radius: var(--border-radius);
   }
 {%- endstyle -%}
 
@@ -63,16 +69,64 @@
       <div
         class="video-collage__overlay"
         style="background-color: rgba(0, 0, 0, {{ section.settings.overlay_opacity | divided_by: 100.0 }}); !important"
-      ></div>
+      >
+        <span></span>
+      </div>
     </div>
 
     <div class="video-collage__content video-collage__content--{{ section.settings.content_position }}">
       {%- if section.settings.heading != blank -%}
-        <h2 class="video-collage__heading">{{ section.settings.heading }}</h2>
+        <h2 class="video-collage__heading typewriter" data-text="{{ section.settings.heading }}">
+          {{ section.settings.heading }}
+        </h2>
       {%- endif -%}
     </div>
   </div>
 </div>
+
+<script>
+  (function () {
+    // Wait for DOM to be ready
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initTypewriter);
+    } else {
+      initTypewriter();
+    }
+
+    function initTypewriter() {
+      const typewriterElements = document.querySelectorAll('.video-collage__heading.typewriter');
+
+      // Create Intersection Observer
+      const observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting && !entry.target.classList.contains('typewriter-active')) {
+              // Add active class to start animation
+              entry.target.classList.add('typewriter-active');
+
+              // Remove cursor after animation completes
+              setTimeout(function () {
+                entry.target.classList.add('animation-complete');
+              }, 4000); // 3s typewriter + 0.5s delay + 0.5s buffer
+
+              // Stop observing this element
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          threshold: 0.5, // Trigger when 50% of element is visible
+          rootMargin: '0px',
+        }
+      );
+
+      // Observe all typewriter elements
+      typewriterElements.forEach(function (element) {
+        observer.observe(element);
+      });
+    }
+  })();
+</script>
 
 {% schema %}
 {
@@ -184,7 +238,7 @@
       "step": 4,
       "unit": "px",
       "label": "Heading size",
-      "default": 72
+      "default": 32
     },
     {
       "type": "color",
@@ -195,6 +249,17 @@
     {
       "type": "header",
       "content": "Section Spacing"
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "unit": "px",
+      "label": "Border radius",
+      "default": 50,
+      "info": "Set to 0 for sharp corners"
     },
     {
       "type": "range",

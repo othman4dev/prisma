@@ -1,0 +1,113 @@
+{% comment %}
+  Modern Article Card - Minimalistic & Elegant
+
+  Accepts:
+  - article: {Object} Article object (required)
+  - show_image: {Boolean} Show article image
+  - show_date: {Boolean} Show publish date
+  - show_author: {Boolean} Show author name
+  - show_excerpt: {Boolean} Show article excerpt
+  - show_tags: {Boolean} Show article tags
+  - lazy_load: {Boolean} Lazy load images
+{% endcomment %}
+
+{%- style -%}
+  .article-card-modern:hover .article-card-modern__title {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-decoration-color: rgb(var(--color-accent));
+  }
+  .article-card-modern:hover {
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    border-color: rgb(var(--color-foreground)) !important;
+  }
+{%- endstyle -%}
+
+{%- if article and article != empty -%}
+  <article class="article-card-modern" data-article-id="{{ article.id }}">
+    <a href="{{ article.url }}" class="article-card-modern__link">
+      {%- if show_image and article.image -%}
+        <div class="article-card-modern__image-wrapper">
+          <div class="article-card-modern__image">
+            {{
+              article.image
+              | image_url: width: 800
+              | image_tag:
+                loading: 'lazy',
+                class: 'article-card-modern__img',
+                sizes: '(min-width: 990px) 400px, (min-width: 750px) 50vw, 100vw',
+                widths: '375, 550, 750, 1000, 1500'
+            }}
+            <div class="article-card-modern__overlay"></div>
+          </div>
+
+          {%- if show_tags and article.tags.size > 0 -%}
+            <div class="article-card-modern__tag">
+              {{ article.tags.first }}
+            </div>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      <div class="article-card-modern__content">
+        {%- if show_date or show_author -%}
+          <div class="article-card-modern__meta">
+            {%- if show_date -%}
+              <time class="article-card-modern__date" datetime="{{ article.published_at | date: '%Y-%m-%d' }}">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
+                  <line x1="3" y1="10" x2="21" y2="10" stroke="currentColor" stroke-width="2"/>
+                  <line x1="9" y1="2" x2="9" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  <line x1="15" y1="2" x2="15" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                {{ article.published_at | date: '%b %d, %Y' }}
+              </time>
+            {%- endif -%}
+
+            {%- if show_author -%}
+              <span class="article-card-modern__author">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/>
+                  <path d="M6 21C6 17.134 8.68629 14 12 14C15.3137 14 18 17.134 18 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                {{ article.author }}
+              </span>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+
+        <h3 class="article-card-modern__title">
+          {{ article.title }}
+        </h3>
+
+        {%- if show_excerpt -%}
+          <div class="article-card-modern__excerpt">
+            {%- if article.excerpt.size > 0 -%}
+              {{ article.excerpt | strip_html | truncatewords: 25 }}
+            {%- else -%}
+              {{ article.content | strip_html | truncatewords: 25 }}
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+
+        <div class="article-card-modern__footer">
+          <span class="article-card-modern__read-more">
+            Read Article
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+
+          {%- if article.comments_count > 0 and blog.comments_enabled? -%}
+            <span class="article-card-modern__comments">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M21 11.5C21 16.75 16.5 21 11 21C9.5 21 8 20.5 7 20L3 21L4 17C3.5 15.5 3 14 3 12.5C3 7.25 7.5 3 13 3C18.5 3 21 6.75 21 11.5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              {{ article.comments_count }}
+            </span>
+          {%- endif -%}
+        </div>
+      </div>
+    </a>
+  </article>
+{%- endif -%}

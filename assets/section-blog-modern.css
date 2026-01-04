@@ -1,0 +1,168 @@
+/* ========================================
+   MODERN BLOG SECTION
+   ======================================== */
+
+.blog-modern {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* ========================================
+   BLOG HEADER
+   ======================================== */
+
+.blog-modern__header {
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  text-align: center;
+}
+
+.blog-modern__header-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.blog-modern__title {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0 0 2rem 0;
+  color: rgb(var(--color-foreground));
+}
+
+/* ========================================
+   TAG FILTERS
+   ======================================== */
+
+.blog-modern__tags {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.blog-modern__tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.625rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  color: rgba(var(--color-foreground), 0.7);
+  background: rgba(var(--color-foreground), 0.04);
+  border: 1px solid rgba(var(--color-foreground), 0.08);
+  border-radius: 50px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  white-space: nowrap;
+}
+
+@media (min-width: 750px) {
+  .blog-modern__tag {
+    font-size: 1rem;
+    padding: 0.75rem 1.5rem;
+  }
+}
+
+.blog-modern__tag:hover {
+  color: rgb(var(--color-foreground));
+  background: rgba(var(--color-foreground), 0.08);
+  border-color: rgba(var(--color-foreground), 0.15);
+}
+
+.blog-modern__tag--active {
+  color: rgb(var(--color-background));
+  background: rgb(var(--color-button));
+  border-color: rgb(var(--color-button));
+}
+
+.blog-modern__tag--active:hover {
+  box-shadow: 0 4px 12px rgba(var(--color-button), 0.3);
+}
+
+/* ========================================
+   BLOG GRID
+   ======================================== */
+
+.blog-modern__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  margin-bottom: 3rem;
+}
+
+@media (min-width: 750px) {
+  .blog-modern__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 990px) {
+  .blog-modern__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.blog-modern__article {
+  height: 100%;
+}
+
+/* ========================================
+   PAGINATION
+   ======================================== */
+
+.blog-modern__pagination {
+  margin-top: 4rem;
+  display: flex;
+  justify-content: center;
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+
+@media (max-width: 749px) {
+  .blog-modern__header {
+    margin-bottom: 2rem;
+  }
+
+  .blog-modern__title {
+    margin-bottom: 1.5rem;
+  }
+
+  .blog-modern__tags {
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .blog-modern__tag {
+    padding: 0.5rem 1rem;
+    font-size: 0.8125rem;
+  }
+
+  .blog-modern__grid {
+    gap: 1.25rem;
+  }
+}
+
+/* ========================================
+   ANIMATION SUPPORT
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .blog-modern__tag,
+  .blog-modern__tag--active {
+    transition: none;
+  }
+}
+
+/* ========================================
+   ACCESSIBILITY
+   ======================================== */
+
+.blog-modern__tag:focus-visible {
+  outline: 2px solid rgb(var(--color-button));
+  outline-offset: 4px;
+}

@@ -1,0 +1,191 @@
+/* ========================================
+   CTA BANNER SECTION
+   Eye-catching Call-to-Action
+   ======================================== */
+
+.cta-banner {
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-banner__container {
+  position: relative;
+  z-index: 1;
+}
+
+.cta-banner__content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  background: rgba(var(--color-foreground), 0.03);
+  border: 2px solid rgba(var(--color-foreground), 0.08);
+  border-radius: 20px;
+  padding: 2.5rem 3rem;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-banner__content::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(var(--color-accent), 0.03) 0%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.cta-banner__content:hover {
+  border-color: rgba(var(--color-foreground), 0.15);
+  box-shadow: 0 12px 40px rgba(var(--color-foreground), 0.08);
+}
+
+.cta-banner__content:hover::before {
+  opacity: 1;
+}
+
+/* ========================================
+   ICON
+   ======================================== */
+
+.cta-banner__icon {
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  background: rgb(var(--color-accent));
+  color: rgb(var(--color-background));
+  position: relative;
+  z-index: 1;
+}
+
+.cta-banner__icon svg {
+  width: 32px;
+  height: 32px;
+}
+
+/* ========================================
+   TEXT CONTENT
+   ======================================== */
+
+.cta-banner__text {
+  flex: 1;
+  position: relative;
+  z-index: 1;
+}
+
+.cta-banner__heading {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.5rem 0;
+  line-height: 1.2;
+}
+
+.cta-banner__description {
+  font-size: 1.05rem;
+  color: rgba(var(--color-foreground), 0.7);
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* ========================================
+   ACTIONS
+   ======================================== */
+
+.cta-banner__actions {
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.cta-banner__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 2rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.cta-banner__button svg {
+  transition: transform 0.3s ease;
+}
+
+.cta-banner__button:hover svg {
+  transform: translateX(4px);
+}
+
+.cta-banner__button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(var(--color-button), 0.3);
+}
+
+.button::after {
+  box-shadow: none !important;
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+
+@media screen and (max-width: 989px) {
+  .cta-banner__content {
+    flex-direction: column;
+    text-align: center;
+    padding: 2rem 1.5rem;
+  }
+
+  .cta-banner__icon {
+    margin-bottom: 1rem;
+  }
+
+  .cta-banner__button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .cta-banner__content {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .cta-banner__heading {
+    margin-bottom: 0.75rem;
+  }
+
+  .cta-banner__description {
+    font-size: 1rem;
+  }
+}
+
+/* ========================================
+   ACCESSIBILITY
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .cta-banner__content,
+  .cta-banner__content::before,
+  .cta-banner__button,
+  .cta-banner__button svg {
+    transition: none;
+  }
+
+  .cta-banner__button:hover {
+    transform: none;
+  }
+
+  .cta-banner__button:hover svg {
+    transform: none;
+  }
+}

@@ -1,0 +1,403 @@
+{{ 'section-enhanced-image-text.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .enhanced-image-text-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+
+  .enhanced-image-text-{{ section.id }} .enhanced-image-text__content {
+    max-width: {{ section.settings.content_width }}%;
+  }
+
+  .enhanced-image-text-{{ section.id }} .enhanced-image-text__image-wrapper {
+    border-radius: {{ section.settings.image_radius }}px;
+  }
+{%- endstyle -%}
+
+<div
+  class="enhanced-image-text enhanced-image-text-{{ section.id }} color-{{ section.settings.color_scheme }}"
+  data-section-id="{{ section.id }}"
+>
+  <div class="{% if section.settings.full_width %}page-width-none{% else %}page-width{% endif %}">
+    <div class="enhanced-image-text__container enhanced-image-text__layout--{{ section.settings.layout }} {% if section.settings.reverse_mobile %}enhanced-image-text__reverse-mobile{% endif %}">
+      {%- comment -%} Image Side {%- endcomment -%}
+      <div class="enhanced-image-text__media-column">
+        <div class="enhanced-image-text__image-wrapper {% if section.settings.image_animation %}enhanced-image-text__image--animated{% endif %}">
+          {%- if section.settings.image != blank -%}
+            {{
+              section.settings.image
+              | image_url: width: 1500
+              | image_tag: loading: 'lazy', class: 'enhanced-image-text__image', widths: '375, 550, 750, 1100, 1500'
+            }}
+          {%- else -%}
+            <div class="enhanced-image-text__placeholder">
+              {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+            </div>
+          {%- endif -%}
+
+          {%- if section.settings.show_badge and section.settings.badge_text != blank -%}
+            <div class="enhanced-image-text__badge">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" fill="currentColor"/>
+              </svg>
+              <span>{{ section.settings.badge_text }}</span>
+            </div>
+          {%- endif -%}
+
+          {%- if section.settings.show_overlay -%}
+            <div class="enhanced-image-text__image-overlay"></div>
+          {%- endif -%}
+        </div>
+
+        {%- if section.settings.caption != blank -%}
+          <p class="enhanced-image-text__caption">{{ section.settings.caption }}</p>
+        {%- endif -%}
+      </div>
+
+      {%- comment -%} Content Side {%- endcomment -%}
+      <div class="enhanced-image-text__text-column">
+        <div class="enhanced-image-text__content">
+          {%- if section.settings.eyebrow != blank -%}
+            <div class="enhanced-image-text__eyebrow">
+              <span>{{ section.settings.eyebrow }}</span>
+            </div>
+          {%- endif -%}
+
+          {%- if section.settings.heading != blank -%}
+            <h2 class="enhanced-image-text__heading h2">
+              {{ section.settings.heading }}
+            </h2>
+          {%- endif -%}
+
+          {%- if section.settings.text != blank -%}
+            <div class="enhanced-image-text__text rte">
+              {{ section.settings.text }}
+            </div>
+          {%- endif -%}
+
+          {%- if section.blocks.size > 0 -%}
+            <div class="enhanced-image-text__features">
+              {%- for block in section.blocks -%}
+                {%- case block.type -%}
+                  {%- when 'feature' -%}
+                    <div class="enhanced-image-text__feature" {{ block.shopify_attributes }}>
+                      {%- if block.settings.icon != blank -%}
+                        <div class="enhanced-image-text__feature-icon">
+                          {{ block.settings.icon }}
+                        </div>
+                      {%- else -%}
+                        <div class="enhanced-image-text__feature-icon enhanced-image-text__feature-icon--default">
+                          <svg
+                            width="20"
+                            height="20"
+                            viewBox="0 0 20 20"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path d="M16.6666 5L7.49992 14.1667L3.33325 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                          </svg>
+                        </div>
+                      {%- endif -%}
+                      <div class="enhanced-image-text__feature-content">
+                        {%- if block.settings.title != blank -%}
+                          <h3 class="enhanced-image-text__feature-title">{{ block.settings.title }}</h3>
+                        {%- endif -%}
+                        {%- if block.settings.text != blank -%}
+                          <p class="enhanced-image-text__feature-text">{{ block.settings.text }}</p>
+                        {%- endif -%}
+                      </div>
+                    </div>
+                  {%- when 'statistic' -%}
+                    <div class="enhanced-image-text__stat" {{ block.shopify_attributes }}>
+                      <div class="enhanced-image-text__stat-value">{{ block.settings.value }}</div>
+                      <div class="enhanced-image-text__stat-label">{{ block.settings.label }}</div>
+                    </div>
+                {%- endcase -%}
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+
+          {%- if section.settings.button_label != blank -%}
+            <div class="enhanced-image-text__buttons">
+              <a
+                href="{{ section.settings.button_link }}"
+                class="button {% if section.settings.button_style == 'primary' %}button--primary{% else %}button--secondary{% endif %}"
+              >
+                {{ section.settings.button_label }}
+              </a>
+              {%- if section.settings.secondary_button_label != blank -%}
+                <a
+                  href="{{ section.settings.secondary_button_link }}"
+                  class="button button--secondary"
+                >
+                  {{ section.settings.secondary_button_label }}
+                </a>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Enhanced Image & Text",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Image position",
+      "options": [
+        {
+          "value": "image-left",
+          "label": "Left"
+        },
+        {
+          "value": "image-right",
+          "label": "Right"
+        }
+      ],
+      "default": "image-left"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Make section full width",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "reverse_mobile",
+      "label": "Reverse layout on mobile",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "content_width",
+      "min": 50,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "label": "Content width",
+      "default": 85
+    },
+    {
+      "type": "header",
+      "content": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "range",
+      "id": "image_radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Image border radius",
+      "default": 16
+    },
+    {
+      "type": "checkbox",
+      "id": "image_animation",
+      "label": "Enable hover animation",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_overlay",
+      "label": "Show image overlay",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "caption",
+      "label": "Image caption"
+    },
+    {
+      "type": "header",
+      "content": "Badge"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_badge",
+      "label": "Show badge",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Badge text",
+      "default": "Featured"
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow text",
+      "default": "About Us"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Crafting exceptional experiences"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Description",
+      "default": "<p>Share your brand's story, values, and mission. Engage your customers with compelling content that resonates with their needs and aspirations.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Buttons"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Primary button label",
+      "default": "Learn More"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Primary button link"
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "label": "Primary button style",
+      "options": [
+        {
+          "value": "primary",
+          "label": "Primary"
+        },
+        {
+          "value": "secondary",
+          "label": "Secondary"
+        }
+      ],
+      "default": "primary"
+    },
+    {
+      "type": "text",
+      "id": "secondary_button_label",
+      "label": "Secondary button label"
+    },
+    {
+      "type": "url",
+      "id": "secondary_button_link",
+      "label": "Secondary button link"
+    },
+    {
+      "type": "header",
+      "content": "Section Settings"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 60
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        {
+          "type": "html",
+          "id": "icon",
+          "label": "Icon SVG",
+          "info": "Paste SVG code for custom icon"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Feature title"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Description",
+          "default": "Feature description goes here"
+        }
+      ]
+    },
+    {
+      "type": "statistic",
+      "name": "Statistic",
+      "settings": [
+        {
+          "type": "text",
+          "id": "value",
+          "label": "Value",
+          "default": "500+"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Happy Customers"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Enhanced Image & Text",
+      "blocks": [
+        {
+          "type": "feature"
+        },
+        {
+          "type": "feature"
+        },
+        {
+          "type": "feature"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

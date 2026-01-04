@@ -19,7 +19,7 @@
   width: 100%;
   background: rgb(var(--color-background));
   overflow: hidden;
-  z-index: 2;
+  z-index: 0;
 }
 
 .animated-announcement-bar {

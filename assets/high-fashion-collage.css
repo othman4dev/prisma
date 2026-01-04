@@ -175,6 +175,7 @@
   width: 100%;
   overflow: hidden;
   background: rgb(var(--color-secondary-background));
+  z-index: 0;
 }
 
 .hf-collage-card__image {
@@ -183,6 +184,8 @@
   object-fit: cover;
   display: block;
   transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  z-index: 0;
 }
 
 .hf-collage-card:hover .hf-collage-card__image {
@@ -202,8 +205,9 @@
 .hf-collage-card__overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.7) 100%);
+  background: rgba(0, 0, 0, 0.7);
   pointer-events: none;
+  z-index: 1;
 }
 
 /* ========================================
@@ -212,7 +216,7 @@
 
 .hf-collage-card__content {
   position: absolute;
-  z-index: 2;
+  z-index: 3;
   padding: 24px;
   max-width: 480px;
 }
@@ -244,24 +248,45 @@
   text-align: center;
 }
 
+/* Text Color Variants */
+.hf-collage-card__content--white .hf-collage-card__title,
+.hf-collage-card__content--white .hf-collage-card__text {
+  color: #ffffff;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+}
+
+.hf-collage-card__content--black .hf-collage-card__title,
+.hf-collage-card__content--black .hf-collage-card__text {
+  color: #000000;
+  text-shadow: 0 2px 12px rgba(255, 255, 255, 0.6);
+}
+
+.hf-collage-card__content--accent .hf-collage-card__title,
+.hf-collage-card__content--accent .hf-collage-card__text {
+  color: rgb(var(--color-accent));
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+}
+
+.hf-collage-card__content--button .hf-collage-card__title,
+.hf-collage-card__content--button .hf-collage-card__text {
+  color: rgb(var(--color-button));
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+}
+
 .hf-collage-card__title {
   font-size: clamp(1.5rem, 3vw, 2.5rem);
   font-weight: 300;
-  color: rgb(var(--color-background));
   margin: 0 0 12px 0;
   letter-spacing: -0.02em;
   line-height: 1.1;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
 }
 
 .hf-collage-card__text {
   font-size: 14px;
   font-weight: 400;
-  color: rgb(var(--color-background));
   margin: 0;
   line-height: 1.6;
   letter-spacing: 0.01em;
-  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.4);
 }
 
 /* ========================================
@@ -354,6 +379,7 @@
   background: transparent;
   cursor: pointer;
   position: relative;
+  z-index: 0;
 }
 
 .hf-collage-video__play-button {
@@ -361,9 +387,9 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  color: rgba(var(--color-background), 0.9);
+  color: rgba(255, 255, 255, 0.9);
   transition: all 0.3s ease;
-  z-index: 2;
+  z-index: 3;
 }
 
 .hf-collage-video__poster:hover .hf-collage-video__play-button {

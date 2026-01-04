@@ -1,0 +1,166 @@
+/* ========================================
+   GLOBAL SCROLL ANIMATIONS
+   Minimal, optimized animations for all sections
+   ======================================== */
+
+/* Base animation state */
+.scroll-fade {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  will-change: opacity, transform;
+}
+
+/* Visible state */
+.scroll-fade-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Specific element variations */
+
+/* Cards - slide up slightly */
+.card-wrapper.scroll-fade,
+.collection-card-wrapper.scroll-fade,
+.article-card-wrapper.scroll-fade,
+.product-card-wrapper.scroll-fade {
+  transform: translateY(30px);
+}
+
+/* Multi-column items - stagger naturally */
+.multicolumn-text__item.scroll-fade,
+.multicolumn__item.scroll-fade {
+  transform: translateY(25px);
+}
+
+/* Image with text - directional based on layout */
+.image-with-text__media-item.scroll-fade {
+  transform: translateX(-30px) translateY(10px);
+  opacity: 0;
+}
+
+.image-with-text__text-item.scroll-fade {
+  transform: translateX(30px) translateY(10px);
+  opacity: 0;
+}
+
+.image-with-text__media-item.scroll-fade-visible,
+.image-with-text__text-item.scroll-fade-visible {
+  transform: translateX(0) translateY(0);
+  opacity: 1;
+}
+
+/* Section headings - fade in from top */
+.section__heading.scroll-fade,
+.section-heading.scroll-fade {
+  transform: translateY(15px);
+  transition-duration: 0.5s;
+}
+
+/* Enhanced image text specific */
+.enhanced-image-text__media-column.scroll-fade {
+  transform: translateX(-30px);
+}
+
+.enhanced-image-text__feature.scroll-fade {
+  transform: translateX(-15px);
+}
+
+.enhanced-image-text__media-column.scroll-fade-visible,
+.enhanced-image-text__feature.scroll-fade-visible {
+  transform: translateX(0);
+}
+
+/* Collection list items */
+.collection-list__item.scroll-fade {
+  transform: scale(0.95) translateY(20px);
+}
+
+.collection-list__item.scroll-fade-visible {
+  transform: scale(1) translateY(0);
+}
+
+/* Video collage */
+/* .video-collage__content.scroll-fade { */
+/* transform: translateY(30px); */
+/* } */
+
+.video-collage__media.scroll-fade {
+  transform: scale(0.98);
+  opacity: 0;
+}
+
+.video-collage__media.scroll-fade-visible {
+  transform: scale(1);
+  opacity: 1;
+}
+
+/* Page width containers - subtle */
+/* .section > .page-width.scroll-fade, */
+/* .section > .page-width-desktop.scroll-fade { */
+/* transform: translateY(15px); */
+/* } */
+
+/* Newsletter forms */
+.newsletter-form.scroll-fade {
+  transform: translateY(25px);
+}
+
+/* Rich text blocks */
+.rich-text__blocks.scroll-fade {
+  transform: translateY(20px);
+}
+
+/* Content containers */
+.content-container.scroll-fade {
+  transform: translateY(20px);
+}
+
+/* ========================================
+   PERFORMANCE OPTIMIZATIONS
+   ======================================== */
+
+/* Remove will-change after animation completes */
+.scroll-fade-visible {
+  will-change: auto;
+}
+
+/* Reduce GPU usage on low-end devices */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-fade {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
+
+  .scroll-fade-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Disable on very small screens to improve performance */
+@media screen and (max-width: 374px) {
+  .scroll-fade {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.3s ease;
+  }
+}
+
+/* ========================================
+   ACCESSIBILITY
+   ======================================== */
+
+/* Ensure content is accessible even if JS fails */
+.no-js .scroll-fade {
+  opacity: 1;
+  transform: none;
+}
+
+/* Focus visible states should override animations */
+.scroll-fade:focus-visible {
+  opacity: 1;
+  transform: none;
+}

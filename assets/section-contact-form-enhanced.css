@@ -1,0 +1,315 @@
+/* ========================================
+   ENHANCED CONTACT FORM
+   Minimalistic & Attractive Design
+   ======================================== */
+
+.contact-enhanced {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* ========================================
+   TITLE
+   ======================================== */
+
+.contact-enhanced__title {
+  text-align: center;
+  margin: 0 0 3rem 0;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* ========================================
+   FORM CONTAINER
+   ======================================== */
+
+.contact-enhanced__form {
+  max-width: 100%;
+  background: rgba(var(--color-foreground), 0.02);
+  padding: 3rem 2.5rem;
+  border-radius: 20px;
+  border: 1px solid rgba(var(--color-foreground), 0.06);
+  transition: all 0.3s ease;
+}
+
+.contact-enhanced__form:hover {
+  border-color: rgba(var(--color-foreground), 0.1);
+  box-shadow: 0 8px 30px rgba(var(--color-foreground), 0.04);
+}
+
+@media screen and (max-width: 749px) {
+  .contact-enhanced__form {
+    padding: 2rem 1.5rem;
+  }
+}
+
+/* ========================================
+   SUCCESS/ERROR MESSAGES
+   ======================================== */
+
+.contact-enhanced__message {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: 12px;
+  margin-bottom: 2rem;
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.contact-enhanced__message--success {
+  background: rgba(34, 197, 94, 0.08);
+  color: rgb(21, 128, 61);
+  border: 1px solid rgba(34, 197, 94, 0.2);
+}
+
+.contact-enhanced__message--error {
+  background: rgba(239, 68, 68, 0.08);
+  color: rgb(185, 28, 28);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+.contact-enhanced__message-icon {
+  flex-shrink: 0;
+  margin-top: 0.125rem;
+}
+
+.contact-enhanced__message-title {
+  font-weight: 600;
+  margin: 0 0 0.25rem 0;
+}
+
+.contact-enhanced__message-link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: opacity 0.2s ease;
+}
+
+.contact-enhanced__message-link:hover {
+  opacity: 0.7;
+}
+
+/* ========================================
+   FORM FIELDS
+   ======================================== */
+
+.contact-enhanced__fields {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.contact-enhanced__row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media screen and (min-width: 750px) {
+  .contact-enhanced__row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.contact-enhanced__field {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-enhanced__label {
+  position: absolute;
+  top: 1.25rem;
+  left: 1.25rem;
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: rgba(var(--color-foreground), 0.5);
+  pointer-events: none;
+  transition: all 0.2s ease;
+  background: transparent;
+  padding: 0 0.25rem;
+  z-index: 1;
+}
+
+.contact-enhanced__input,
+.contact-enhanced__textarea {
+  width: 100%;
+  padding: 1.375rem 1.25rem;
+  font-size: 1.25rem;
+  font-family: inherit;
+  color: rgb(var(--color-foreground));
+  background: rgb(var(--color-background));
+  border: 2px solid rgba(var(--color-foreground), 0.1);
+  border-radius: 12px;
+  transition: all 0.25s ease;
+  outline: none;
+}
+
+.contact-enhanced__input:focus,
+.contact-enhanced__textarea:focus,
+.contact-enhanced__input:not(:placeholder-shown),
+.contact-enhanced__textarea:not(:placeholder-shown) {
+  border-color: rgb(var(--color-foreground));
+  padding-top: 2rem;
+  padding-bottom: 0.75rem;
+}
+
+.contact-enhanced__input:focus ~ .contact-enhanced__label,
+.contact-enhanced__textarea:focus ~ .contact-enhanced__label,
+.contact-enhanced__input:not(:placeholder-shown) ~ .contact-enhanced__label,
+.contact-enhanced__textarea:not(:placeholder-shown) ~ .contact-enhanced__label {
+  top: 0.5rem;
+  font-size: 0.9375rem;
+  color: rgb(var(--color-foreground));
+  font-weight: 600;
+}
+
+.contact-enhanced__input:focus,
+.contact-enhanced__textarea:focus {
+  box-shadow: 0 0 0 4px rgba(var(--color-foreground), 0.05);
+}
+
+.contact-enhanced__input::placeholder,
+.contact-enhanced__textarea::placeholder {
+  color: transparent;
+}
+
+.contact-enhanced__textarea {
+  resize: vertical;
+  min-height: 140px;
+  line-height: 1.6;
+}
+
+.contact-enhanced__required {
+  color: rgb(239, 68, 68);
+}
+
+/* ========================================
+   ERROR STATE
+   ======================================== */
+
+.contact-enhanced__field--error .contact-enhanced__input {
+  border-color: rgb(239, 68, 68);
+}
+
+.contact-enhanced__field--error .contact-enhanced__input:focus {
+  box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.1);
+}
+
+.contact-enhanced__error {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  font-size: 1rem;
+  color: rgb(185, 28, 28);
+  font-weight: 500;
+}
+
+/* ========================================
+   SUBMIT BUTTON
+   ======================================== */
+
+.contact-enhanced__submit {
+  margin-top: 1rem;
+}
+
+.contact-enhanced__button {
+  width: 100%;
+  padding: 1.5rem 2.5rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  border-radius: 12px;
+  transition: all 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+@media screen and (min-width: 750px) {
+  .contact-enhanced__button {
+    width: auto;
+    min-width: 200px;
+  }
+}
+
+.contact-enhanced__button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  transform: translate(-50%, -50%);
+  transition: width 0.5s ease, height 0.5s ease;
+}
+
+.contact-enhanced__button:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.contact-enhanced__button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(var(--color-button), 0.25);
+}
+
+.contact-enhanced__button:active {
+  transform: translateY(0);
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+
+@media screen and (max-width: 749px) {
+  .contact-enhanced__title {
+    margin-bottom: 2rem;
+  }
+
+  .contact-enhanced__fields {
+    gap: 1.25rem;
+  }
+
+  .contact-enhanced__row {
+    gap: 1.25rem;
+  }
+}
+
+/* ========================================
+   ACCESSIBILITY
+   ======================================== */
+
+.contact-enhanced__button:focus-visible {
+  outline: 3px solid rgb(var(--color-foreground));
+  outline-offset: 4px;
+}
+
+.contact-enhanced__input:focus-visible,
+.contact-enhanced__textarea:focus-visible {
+  outline: 2px solid rgb(var(--color-foreground));
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-enhanced__form,
+  .contact-enhanced__input,
+  .contact-enhanced__textarea,
+  .contact-enhanced__button,
+  .contact-enhanced__label,
+  .contact-enhanced__message-link {
+    transition: none;
+  }
+
+  .contact-enhanced__button::before {
+    display: none;
+  }
+
+  .contact-enhanced__button:hover {
+    transform: none;
+  }
+}

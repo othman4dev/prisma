@@ -52,12 +52,14 @@
                     <div
                       class="hf-collage-card__overlay"
                       style="opacity: {{ block.settings.overlay_opacity | divided_by: 100.0 }};"
-                    ></div>
+                    >
+                      <span></span>
+                    </div>
                   {%- endif -%}
                 </div>
 
                 {%- if block.settings.heading != blank or block.settings.text != blank -%}
-                  <div class="hf-collage-card__content hf-collage-card__content--{{ block.settings.text_position }}">
+                  <div class="hf-collage-card__content hf-collage-card__content--{{ block.settings.text_position }} hf-collage-card__content--{{ block.settings.text_color }}">
                     {%- if block.settings.heading != blank -%}
                       <h3 class="hf-collage-card__title">{{ block.settings.heading }}</h3>
                     {%- endif -%}
@@ -135,7 +137,7 @@
                 </div>
 
                 {%- if block.settings.heading != blank or block.settings.text != blank -%}
-                  <div class="hf-collage-card__content hf-collage-card__content--{{ block.settings.text_position }}">
+                  <div class="hf-collage-card__content hf-collage-card__content--{{ block.settings.text_position }} hf-collage-card__content--{{ block.settings.text_color }}">
                     {%- if block.settings.heading != blank -%}
                       <h3 class="hf-collage-card__title">{{ block.settings.heading }}</h3>
                     {%- endif -%}
@@ -386,6 +388,30 @@
           "unit": "%",
           "label": "Overlay opacity",
           "default": 30
+        },
+        {
+          "type": "select",
+          "id": "text_color",
+          "label": "Text color",
+          "options": [
+            {
+              "value": "white",
+              "label": "White"
+            },
+            {
+              "value": "black",
+              "label": "Black"
+            },
+            {
+              "value": "accent",
+              "label": "Accent Color"
+            },
+            {
+              "value": "button",
+              "label": "Button Color"
+            }
+          ],
+          "default": "white"
         }
       ]
     },
@@ -466,6 +492,30 @@
             }
           ],
           "default": "bottom-left"
+        },
+        {
+          "type": "select",
+          "id": "text_color",
+          "label": "Text color",
+          "options": [
+            {
+              "value": "white",
+              "label": "White"
+            },
+            {
+              "value": "black",
+              "label": "Black"
+            },
+            {
+              "value": "accent",
+              "label": "Accent Color"
+            },
+            {
+              "value": "button",
+              "label": "Button Color"
+            }
+          ],
+          "default": "white"
         }
       ]
     },
@@ -550,31 +600,62 @@
         {
           "type": "image",
           "settings": {
-            "size": "large"
+            "size": "large",
+            "heading": "Timeless Elegance",
+            "text": "Discover the art of refined luxury",
+            "text_position": "bottom-left",
+            "text_color": "white",
+            "overlay_opacity": 30
           }
         },
         {
           "type": "text",
           "settings": {
-            "size": "medium"
+            "size": "medium",
+            "icon": "diamond",
+            "heading": "Crafted Excellence",
+            "text": "Where artistry meets precision in every detail"
           }
         },
         {
           "type": "image",
           "settings": {
-            "size": "medium"
+            "size": "medium",
+            "heading": "Modern Heritage",
+            "text": "Classic designs reimagined",
+            "text_position": "center",
+            "text_color": "white",
+            "overlay_opacity": 35
           }
         },
         {
-          "type": "video",
+          "type": "text",
           "settings": {
-            "size": "large"
+            "size": "medium",
+            "icon": "star",
+            "heading": "Signature Style",
+            "text": "Curated collections that define sophistication"
           }
         },
         {
           "type": "image",
           "settings": {
-            "size": "small"
+            "size": "large",
+            "heading": "Exclusive Collection",
+            "text": "Limited edition pieces for the discerning",
+            "text_position": "bottom-right",
+            "text_color": "white",
+            "overlay_opacity": 25
+          }
+        },
+        {
+          "type": "text",
+          "settings": {
+            "size": "medium",
+            "icon": "heart",
+            "heading": "Made to Last",
+            "text": "Exceptional quality that stands the test of time",
+            "button_label": "Explore More"
           }
         }
       ]

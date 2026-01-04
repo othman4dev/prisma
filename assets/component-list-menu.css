@@ -75,3 +75,10 @@
   transition: 0.3s;
   box-shadow: 0 3px 0 0 rgb(var(--color-accent));
 }
+
+@media screen and (max-width: 989px) {
+  .list-menu {
+    border-radius: 0;
+    background-color: transparent;
+  }
+}

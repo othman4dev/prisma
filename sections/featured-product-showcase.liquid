@@ -1,0 +1,502 @@
+{{ 'section-featured-product-showcase.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="color-{{ section.settings.color_scheme }}">
+  <div class="featured-product-showcase section-{{ section.id }}-padding">
+    <div class="featured-product-showcase__container page-width">
+      {%- if section.settings.product != blank -%}
+        {%- assign product = section.settings.product -%}
+
+        <div class="featured-product-showcase__wrapper featured-product-showcase__wrapper--{{ section.settings.layout }}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
+          {%- comment -%} Decorative Background Elements {%- endcomment -%}
+          <div class="featured-product-showcase__bg-elements">
+            <div class="featured-product-showcase__circle featured-product-showcase__circle--1"></div>
+            <div class="featured-product-showcase__circle featured-product-showcase__circle--2"></div>
+            <div class="featured-product-showcase__blob"></div>
+          </div>
+
+          {%- comment -%} Product Images {%- endcomment -%}
+          <div class="featured-product-showcase__media">
+            <div class="featured-product-showcase__media-inner">
+              {%- if product.featured_media -%}
+                <div class="featured-product-showcase__image-main">
+                  {{
+                    product.featured_media
+                    | image_url: width: 1200
+                    | image_tag:
+                      loading: 'lazy',
+                      class: 'featured-product-showcase__img',
+                      alt: product.featured_media.alt
+                    | default: product.title
+                  }}
+
+                  {%- comment -%} Image Decorations {%- endcomment -%}
+                  <div class="featured-product-showcase__image-decoration">
+                    <svg
+                      class="featured-product-showcase__decoration-corner featured-product-showcase__decoration-corner--tl"
+                      width="60"
+                      height="60"
+                      viewBox="0 0 60 60"
+                    >
+                      <path d="M0 0 L60 0 L60 2 L2 2 L2 60 L0 60 Z" fill="currentColor" opacity="0.15"/>
+                    </svg>
+                    <svg
+                      class="featured-product-showcase__decoration-corner featured-product-showcase__decoration-corner--br"
+                      width="60"
+                      height="60"
+                      viewBox="0 0 60 60"
+                    >
+                      <path d="M0 58 L58 58 L58 0 L60 0 L60 60 L0 60 Z" fill="currentColor" opacity="0.15"/>
+                    </svg>
+                  </div>
+
+                  {%- comment -%} Floating Stats {%- endcomment -%}
+                  {%- if section.settings.show_floating_stats -%}
+                    <div class="featured-product-showcase__floating-stats">
+                      {%- if product.metafields.reviews.rating.value != blank -%}
+                        <div class="featured-product-showcase__stat-card featured-product-showcase__stat-card--rating">
+                          <div class="featured-product-showcase__stat-icon">⭐</div>
+                          <div class="featured-product-showcase__stat-value">
+                            {{ product.metafields.reviews.rating.value.rating }}
+                          </div>
+                          <div class="featured-product-showcase__stat-label">Rating</div>
+                        </div>
+                      {%- endif -%}
+                      {%- if product.compare_at_price > product.price -%}
+                        <div class="featured-product-showcase__stat-card featured-product-showcase__stat-card--discount">
+                          <div class="featured-product-showcase__stat-icon">🔥</div>
+                          <div class="featured-product-showcase__stat-value">
+                            -
+                            {{-
+                              product.compare_at_price
+                              | minus: product.price
+                              | times: 100.0
+                              | divided_by: product.compare_at_price
+                              | round
+                            -}}
+                            %
+                          </div>
+                          <div class="featured-product-showcase__stat-label">Save</div>
+                        </div>
+                      {%- endif -%}
+                    </div>
+                  {%- endif -%}
+                </div>
+
+                {%- comment -%} Thumbnail Gallery {%- endcomment -%}
+                {%- if section.settings.show_thumbnails and product.media.size > 1 -%}
+                  <div class="featured-product-showcase__thumbnails">
+                    {%- for media in product.media limit: 4 -%}
+                      <div class="featured-product-showcase__thumbnail{% if forloop.first %} featured-product-showcase__thumbnail--active{% endif %}">
+                        {{
+                          media
+                          | image_url: width: 200
+                          | image_tag: loading: 'lazy', alt: media.alt
+                          | default: product.title
+                        }}
+                      </div>
+                    {%- endfor -%}
+                  </div>
+                {%- endif -%}
+              {%- else -%}
+                <div class="featured-product-showcase__placeholder">
+                  {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                </div>
+              {%- endif -%}
+
+              {%- if section.settings.show_badge and product.available -%}
+                <div class="featured-product-showcase__badge">
+                  {%- if product.compare_at_price > product.price -%}
+                    <span class="badge badge--sale">
+                      <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                      >
+                        <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+                        <line x1="7" y1="7" x2="7.01" y2="7"/>
+                      </svg>
+                      Sale
+                    </span>
+                  {%- else -%}
+                    <span class="badge badge--new">
+                      <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                      >
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
+                        <line x1="9" y1="9" x2="9.01" y2="9"/>
+                        <line x1="15" y1="9" x2="15.01" y2="9"/>
+                      </svg>
+                      New
+                    </span>
+                  {%- endif -%}
+                </div>
+              {%- elsif section.settings.show_badge == false and product.available == false -%}
+                <div class="featured-product-showcase__badge">
+                  <span class="badge badge--sold-out">Sold Out</span>
+                </div>
+              {%- endif -%}
+            </div>
+          </div>
+
+          {%- comment -%} Product Info {%- endcomment -%}
+          <div class="featured-product-showcase__content">
+            <div class="featured-product-showcase__content-inner">
+              {%- if section.settings.show_vendor and product.vendor != blank -%}
+                <p class="featured-product-showcase__vendor">{{ product.vendor }}</p>
+              {%- endif -%}
+
+              <h2 class="featured-product-showcase__title {{ section.settings.heading_size }}">
+                {{ product.title }}
+              </h2>
+
+              {%- if section.settings.show_rating and product.metafields.reviews.rating.value != blank -%}
+                <div class="featured-product-showcase__rating">
+                  <span
+                    class="rating-stars"
+                    role="img"
+                    aria-label="{{ product.metafields.reviews.rating.value.rating }} out of 5 stars"
+                  >
+                    {%- liquid
+                      assign rating_decimal = 0
+                      assign decimal = product.metafields.reviews.rating.value.rating | modulo: 1
+                      if decimal >= 0.3 and decimal <= 0.7
+                        assign rating_decimal = 0.5
+                      elsif decimal > 0.7
+                        assign rating_decimal = 1
+                      endif
+                    -%}
+                    {%- for i in (1..5) -%}
+                      {%- if product.metafields.reviews.rating.value.rating >= i -%}
+                        <svg
+                          class="rating-star rating-star--full"
+                          width="16"
+                          height="16"
+                          viewBox="0 0 16 16"
+                          fill="currentColor"
+                        >
+                          <path d="M8 0L10.163 5.013L15.708 5.795L11.854 9.513L12.764 15L8 12.513L3.236 15L4.146 9.513L0.292 5.795L5.837 5.013L8 0Z"/>
+                        </svg>
+                      {%- elsif product.metafields.reviews.rating.value.rating > i and rating_decimal == 0.5 -%}
+                        <svg class="rating-star rating-star--half" width="16" height="16" viewBox="0 0 16 16">
+                          <defs>
+                            <linearGradient id="half-fill">
+                              <stop offset="50%" stop-color="currentColor"/>
+                              <stop offset="50%" stop-color="rgba(var(--color-foreground), 0.2)"/>
+                            </linearGradient>
+                          </defs>
+                          <path fill="url(#half-fill)" d="M8 0L10.163 5.013L15.708 5.795L11.854 9.513L12.764 15L8 12.513L3.236 15L4.146 9.513L0.292 5.795L5.837 5.013L8 0Z"/>
+                        </svg>
+                      {%- else -%}
+                        <svg
+                          class="rating-star rating-star--empty"
+                          width="16"
+                          height="16"
+                          viewBox="0 0 16 16"
+                          fill="rgba(var(--color-foreground), 0.2)"
+                        >
+                          <path d="M8 0L10.163 5.013L15.708 5.795L11.854 9.513L12.764 15L8 12.513L3.236 15L4.146 9.513L0.292 5.795L5.837 5.013L8 0Z"/>
+                        </svg>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </span>
+                  <span class="featured-product-showcase__rating-count"
+                    >({{ product.metafields.reviews.rating_count }})</span
+                  >
+                </div>
+              {%- endif -%}
+
+              {%- if section.settings.show_description and product.description != blank -%}
+                <div class="featured-product-showcase__description rte">
+                  {{ product.description | strip_html | truncate: 200 }}
+                </div>
+              {%- endif -%}
+
+              <div class="featured-product-showcase__price">
+                <span class="featured-product-showcase__price-current">
+                  {{ product.price | money }}
+                </span>
+                {%- if product.compare_at_price > product.price -%}
+                  <span class="featured-product-showcase__price-compare">
+                    {{ product.compare_at_price | money }}
+                  </span>
+                  <span class="featured-product-showcase__price-save">
+                    Save
+                    {{
+                      product.compare_at_price
+                      | minus: product.price
+                      | times: 100.0
+                      | divided_by: product.compare_at_price
+                      | round
+                    -}}
+                    %
+                  </span>
+                {%- endif -%}
+              </div>
+
+              {%- if section.settings.show_features -%}
+                <div class="featured-product-showcase__features">
+                  {%- for block in section.blocks -%}
+                    {%- if block.type == 'feature' -%}
+                      <div class="featured-product-showcase__feature" {{ block.shopify_attributes }}>
+                        {%- if block.settings.icon != blank -%}
+                          <div class="featured-product-showcase__feature-icon">
+                            {{ block.settings.icon }}
+                          </div>
+                        {%- endif -%}
+                        <span class="featured-product-showcase__feature-text">{{ block.settings.text }}</span>
+                      </div>
+                    {%- endif -%}
+                  {%- endfor -%}
+                </div>
+              {%- endif -%}
+
+              <div class="featured-product-showcase__actions">
+                <a
+                  href="{{ product.url }}"
+                  class="featured-product-showcase__button button{% if product.available == false %} button--disabled{% endif %}"
+                >
+                  {%- if product.available -%}
+                    {{ section.settings.button_label | default: 'Shop Now' }}
+                  {%- else -%}
+                    Sold Out
+                  {%- endif -%}
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      {%- else -%}
+        <div class="featured-product-showcase__empty">
+          <p>Please select a product to showcase</p>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Featured Product Showcase",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "options": [
+        {
+          "value": "image-left",
+          "label": "Image Left"
+        },
+        {
+          "value": "image-right",
+          "label": "Image Right"
+        }
+      ],
+      "default": "image-left"
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "Heading Size",
+      "options": [
+        {
+          "value": "h2",
+          "label": "Small"
+        },
+        {
+          "value": "h1",
+          "label": "Medium"
+        },
+        {
+          "value": "h0",
+          "label": "Large"
+        }
+      ],
+      "default": "h1"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button Label",
+      "default": "Shop Now"
+    },
+    {
+      "type": "header",
+      "content": "Display Options"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "label": "Show Vendor",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_description",
+      "label": "Show Description",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_rating",
+      "label": "Show Rating",
+      "default": true,
+      "info": "Requires product reviews app"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_badge",
+      "label": "Show Badge",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_features",
+      "label": "Show Features",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_thumbnails",
+      "label": "Show Thumbnail Gallery",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_floating_stats",
+      "label": "Show Floating Stats Cards",
+      "default": true,
+      "info": "Displays rating and discount badges on image"
+    },
+    {
+      "type": "header",
+      "content": "Section Settings"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color Scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 80
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        {
+          "type": "html",
+          "id": "icon",
+          "label": "Icon (SVG)",
+          "info": "Paste SVG code or leave empty"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Feature Text",
+          "default": "Free Shipping"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured Product Showcase",
+      "blocks": [
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2\"/><circle cx=\"12\" cy=\"7\" r=\"4\"/></svg>",
+            "text": "Premium Quality"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/></svg>",
+            "text": "Free Shipping"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><polyline points=\"12 6 12 12 16 14\"/></svg>",
+            "text": "Fast Delivery"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

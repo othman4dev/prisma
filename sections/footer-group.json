@@ -39,8 +39,8 @@
         "newsletter_heading": "Stay Updated",
         "newsletter_subheading": "Subscribe to get special offers and updates.",
         "show_payment_icons": true,
-        "margin_top": 80,
-        "color_scheme": "scheme-1"
+        "margin_top": 0,
+        "color_scheme": "scheme-5"
       }
     }
   },

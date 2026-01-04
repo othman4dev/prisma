@@ -1,0 +1,429 @@
+{{ 'section-custom-image-banner.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .custom-image-banner-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+    min-height: {{ section.settings.banner_height }}px;
+  }
+
+  .custom-image-banner-{{ section.id }} .custom-image-banner__overlay {
+    background: linear-gradient(
+      {{ section.settings.overlay_direction }},
+      rgba(0, 0, 0, {{ section.settings.overlay_opacity | divided_by: 100.0 }}) 0%,
+      rgba(0, 0, 0, {{ section.settings.overlay_opacity | divided_by: 200.0 }}) 100%
+    );
+  }
+
+  .custom-image-banner-{{ section.id }} .custom-image-banner__content {
+    text-align: {{ section.settings.text_alignment }};
+    justify-content: {{ section.settings.content_position_vertical }};
+    align-items: {% if section.settings.text_alignment == 'left' %}flex-start{% elsif section.settings.text_alignment == 'right' %}flex-end{% else %}center{% endif %};
+  }
+{%- endstyle -%}
+
+<div
+  class="custom-image-banner custom-image-banner-{{ section.id }} color-{{ section.settings.color_scheme }} gradient"
+  data-section-id="{{ section.id }}"
+>
+  <div class="{% if section.settings.full_width %}custom-image-banner--full-width{% else %}page-width{% endif %}">
+    <div class="custom-image-banner__container">
+      {%- comment -%} Background Image/Video {%- endcomment -%}
+      <div class="custom-image-banner__media">
+        {%- if section.settings.video_url != blank -%}
+          {%- liquid
+            assign video_id = section.settings.video_url.id
+            assign video_type = section.settings.video_url.type
+          -%}
+          <div class="custom-image-banner__video" data-video-type="{{ video_type }}">
+            {%- if video_type == 'youtube' -%}
+              <iframe
+                src="https://www.youtube.com/embed/{{ video_id }}?autoplay=1&mute=1&loop=1&playlist={{ video_id }}&controls=0&rel=0&modestbranding=1&playsinline=1"
+                frameborder="0"
+                allow="autoplay; encrypted-media"
+                allowfullscreen
+                loading="lazy"
+              ></iframe>
+            {%- elsif video_type == 'vimeo' -%}
+              <iframe
+                src="https://player.vimeo.com/video/{{ video_id }}?autoplay=1&muted=1&loop=1&background=1&controls=0"
+                frameborder="0"
+                allow="autoplay; fullscreen"
+                allowfullscreen
+                loading="lazy"
+              ></iframe>
+            {%- endif -%}
+          </div>
+        {%- elsif section.settings.image != blank -%}
+          {{
+            section.settings.image
+            | image_url: width: 3840
+            | image_tag:
+              loading: 'lazy',
+              class: 'custom-image-banner__image',
+              sizes: '100vw',
+              widths: '375, 550, 750, 1100, 1500, 1780, 2000, 3000, 3840'
+          }}
+        {%- else -%}
+          <div class="custom-image-banner__placeholder">
+            {{ 'lifestyle-2' | placeholder_svg_tag: 'placeholder-svg' }}
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.show_overlay -%}
+          <div class="custom-image-banner__overlay"></div>
+        {%- endif -%}
+      </div>
+
+      {%- comment -%} Content {%- endcomment -%}
+      <div
+        class="custom-image-banner__content"
+        {% if section.settings.enable_scroll_animation %}
+          data-animate data-animate-delay="0"
+        {% endif %}
+      >
+        <div class="custom-image-banner__content-wrapper">
+          {%- if section.settings.eyebrow != blank -%}
+            <div
+              class="custom-image-banner__eyebrow"
+              {% if section.settings.enable_scroll_animation %}
+                data-animate data-animate-delay="100"
+              {% endif %}
+            >
+              {{ section.settings.eyebrow }}
+            </div>
+          {%- endif -%}
+
+          {%- if section.settings.heading != blank -%}
+            <h2
+              class="custom-image-banner__heading {{ section.settings.heading_size }}"
+              {% if section.settings.enable_scroll_animation %}
+                data-animate data-animate-delay="150"
+              {% endif %}
+            >
+              {{ section.settings.heading }}
+            </h2>
+          {%- endif -%}
+
+          {%- if section.settings.subheading != blank -%}
+            <p
+              class="custom-image-banner__subheading"
+              {% if section.settings.enable_scroll_animation %}
+                data-animate data-animate-delay="200"
+              {% endif %}
+            >
+              {{ section.settings.subheading }}
+            </p>
+          {%- endif -%}
+
+          {%- if section.settings.description != blank -%}
+            <div
+              class="custom-image-banner__description rte"
+              {% if section.settings.enable_scroll_animation %}
+                data-animate data-animate-delay="250"
+              {% endif %}
+            >
+              {{ section.settings.description }}
+            </div>
+          {%- endif -%}
+
+          {%- if section.settings.button_label != blank or section.settings.secondary_button_label != blank -%}
+            <div
+              class="custom-image-banner__buttons"
+              {% if section.settings.enable_scroll_animation %}
+                data-animate data-animate-delay="300"
+              {% endif %}
+            >
+              {%- if section.settings.button_label != blank -%}
+                <a
+                  href="{{ section.settings.button_link }}"
+                  class="button button--{{ section.settings.button_style }}"
+                >
+                  {{ section.settings.button_label }}
+                  {%- if section.settings.button_style == 'primary' -%}
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M4.16675 10H15.8334M15.8334 10L10.0001 4.16669M15.8334 10L10.0001 15.8334" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  {%- endif -%}
+                </a>
+              {%- endif -%}
+
+              {%- if section.settings.secondary_button_label != blank -%}
+                <a
+                  href="{{ section.settings.secondary_button_link }}"
+                  class="button button--secondary"
+                >
+                  {{ section.settings.secondary_button_label }}
+                </a>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% render 'scroll-animation', section_id: section.id, enable_animation: section.settings.enable_scroll_animation %}
+
+{% schema %}
+{
+  "name": "Image Banner",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Media"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Banner image"
+    },
+    {
+      "type": "video_url",
+      "id": "video_url",
+      "accept": ["youtube", "vimeo"],
+      "label": "Video URL",
+      "info": "Add YouTube or Vimeo video URL. Video will override image if both are set."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_overlay",
+      "label": "Show overlay",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "unit": "%",
+      "label": "Overlay opacity",
+      "default": 40
+    },
+    {
+      "type": "select",
+      "id": "overlay_direction",
+      "label": "Overlay gradient direction",
+      "options": [
+        {
+          "value": "0deg",
+          "label": "Bottom to top"
+        },
+        {
+          "value": "180deg",
+          "label": "Top to bottom"
+        },
+        {
+          "value": "90deg",
+          "label": "Left to right"
+        },
+        {
+          "value": "270deg",
+          "label": "Right to left"
+        }
+      ],
+      "default": "180deg"
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow text",
+      "default": "New Collection"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Discover Amazing Products"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "Heading size",
+      "options": [
+        {
+          "value": "h3",
+          "label": "Small"
+        },
+        {
+          "value": "h2",
+          "label": "Medium"
+        },
+        {
+          "value": "h1",
+          "label": "Large"
+        },
+        {
+          "value": "h0",
+          "label": "Extra Large"
+        }
+      ],
+      "default": "h1"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Elevate your style with our latest arrivals"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description"
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "Text alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "content_position_vertical",
+      "label": "Vertical position",
+      "options": [
+        {
+          "value": "flex-start",
+          "label": "Top"
+        },
+        {
+          "value": "center",
+          "label": "Middle"
+        },
+        {
+          "value": "flex-end",
+          "label": "Bottom"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "header",
+      "content": "Buttons"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Primary button label",
+      "default": "Shop Now"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Primary button link"
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "label": "Primary button style",
+      "options": [
+        {
+          "value": "primary",
+          "label": "Primary"
+        },
+        {
+          "value": "secondary",
+          "label": "Secondary"
+        }
+      ],
+      "default": "primary"
+    },
+    {
+      "type": "text",
+      "id": "secondary_button_label",
+      "label": "Secondary button label"
+    },
+    {
+      "type": "url",
+      "id": "secondary_button_link",
+      "label": "Secondary button link"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Make section full width",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "banner_height",
+      "min": 300,
+      "max": 800,
+      "step": 50,
+      "unit": "px",
+      "label": "Banner height",
+      "default": 550
+    },
+    {
+      "type": "header",
+      "content": "Section Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_scroll_animation",
+      "label": "Enable scroll animation",
+      "default": true
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "Image Banner"
+    }
+  ]
+}
+{% endschema %}

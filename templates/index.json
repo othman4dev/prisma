@@ -1,5 +1,25 @@
 {
   "sections": {
+    "hero_slider": {
+      "type": "modern-hero-slider",
+      "settings": {
+        "color_scheme": "scheme-3",
+        "hero_height": 90,
+        "text_alignment": "center",
+        "bottom_shape": "angle",
+        "background_type": "video",
+        "video_url": "https://www.youtube.com/watch?v=D0UnqGm_miA",
+        "overlay_opacity": 40,
+        "subtitle": "Welcome To Our Store",
+        "heading_prefix": "Discover",
+        "typewriter_phrases": "Premium Quality|Modern Style|Exceptional Value|Latest Trends",
+        "typing_speed": 100,
+        "description": "<p>Elevate your shopping experience with our curated collection of premium products</p>",
+        "button_label": "Shop Collection",
+        "button_link": "shopify://collections/all",
+        "show_scroll_button": true
+      }
+    },
     "announcement_bar_animated": {
       "type": "announcement-bar-animated",
       "blocks": {
@@ -57,61 +77,10 @@
         "announcement_5"
       ],
       "settings": {
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-5",
         "animation_speed": 10,
         "enable_blur": true,
         "z_index": 10
-      }
-    },
-    "hero_slider": {
-      "type": "hero-slider",
-      "color_scheme": "scheme-3",
-      "blocks": {
-        "slide_1": {
-          "type": "slide",
-          "settings": {
-            "heading": "Discover Premium Quality Products",
-            "subheading": "Curated Collections for Modern Living",
-            "button_label": "Shop Collection",
-            "button_link": "shopify://collections/all",
-            "text_alignment": "center"
-          }
-        },
-        "slide_2": {
-          "type": "slide",
-          "settings": {
-            "heading": "New Season Arrivals",
-            "subheading": "Fresh Styles, Exceptional Value",
-            "button_label": "Explore Now",
-            "button_link": "shopify://collections/all",
-            "text_alignment": "left"
-          }
-        },
-        "slide_3": {
-          "type": "slide",
-          "settings": {
-            "heading": "Limited Time Offer",
-            "subheading": "Up to 50% Off Selected Items",
-            "button_label": "Shop Sale",
-            "button_link": "shopify://collections/all",
-            "text_alignment": "center"
-          }
-        }
-      },
-      "block_order": [
-        "slide_1",
-        "slide_2",
-        "slide_3"
-      ],
-      "settings": {
-        "color_scheme": "scheme-1",
-        "slide_height": "large",
-        "autoplay": true,
-        "autoplay_speed": 6,
-        "show_arrows": true,
-        "show_dots": true,
-        "padding_top": 0,
-        "padding_bottom": 0
       }
     },
     "introduction": {
@@ -154,6 +123,7 @@
         "color_scheme": "scheme-3",
         "badge_text": "Why Choose Us",
         "heading": "Experience Excellence in Every Purchase",
+        "badge_color": "yellow",
         "subheading": "Your satisfaction is our top priority",
         "description": "<p>We're committed to delivering exceptional quality products and outstanding customer service. Join thousands of happy customers who trust us for their shopping needs.</p>",
         "button_label": "Learn More About Us",
@@ -213,18 +183,76 @@
         "padding_bottom": 40
       }
     },
+    "enhanced_image_text": {
+      "type": "enhanced-image-text",
+      "blocks": {
+        "feature_1": {
+          "type": "feature",
+          "settings": {
+            "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z\" fill=\"currentColor\"/></svg>",
+            "title": "Premium Quality",
+            "text": "Every product is crafted with meticulous attention to detail and the finest materials"
+          }
+        },
+        "feature_2": {
+          "type": "feature",
+          "settings": {
+            "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M20 6L9 17L4 12\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
+            "title": "Satisfaction Guaranteed",
+            "text": "We stand behind our products with a 100% satisfaction guarantee and hassle-free returns"
+          }
+        },
+        "feature_3": {
+          "type": "feature",
+          "settings": {
+            "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M12 6V12L16 14\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg>",
+            "title": "Fast Delivery",
+            "text": "Quick processing and shipping to get your products to you as soon as possible"
+          }
+        }
+      },
+      "block_order": [
+        "feature_1",
+        "feature_2",
+        "feature_3"
+      ],
+      "settings": {
+        "layout": "image-left",
+        "full_width": false,
+        "reverse_mobile": true,
+        "content_width": 90,
+        "image": "shopify://shop_images/theme_cover_image.jpg",
+        "image_radius": 16,
+        "image_animation": true,
+        "show_overlay": false,
+        "caption": "Our Commitment to Quality",
+        "show_badge": true,
+        "badge_text": "Why Choose Us",
+        "eyebrow": "Our Commitment",
+        "heading": "Quality You Can Trust",
+        "text": "<p>We believe in offering only the best to our customers. Our commitment to excellence means every product meets our rigorous quality standards before reaching you. Experience the difference that true craftsmanship makes.</p>",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "primary",
+        "secondary_button_label": "",
+        "secondary_button_link": "",
+        "color_scheme": "scheme-2",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
     "video_collage": {
       "type": "video-collage",
       "settings": {
         "color_scheme": "scheme-3",
-        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+        "video_url": "https://youtu.be/D0UnqGm_miA?si=9Adom-HGEG_Fyu4-",
         "enable_autoplay": true,
         "enable_loop": true,
         "enable_mute": true,
         "show_controls": false,
         "show_sound_toggle": true,
         "overlay_opacity": 30,
-        "content_position": "center",
+        "content_position": "center-left",
         "subheading": "Our Story",
         "heading": "Crafting Excellence Since Day One",
         "description": "<p>Experience the passion and dedication behind every product. We combine traditional craftsmanship with modern innovation to deliver exceptional quality that stands the test of time.</p>",
@@ -285,52 +313,24 @@
         "padding_bottom": 60
       }
     },
-    "featured_products_catalog": {
-      "type": "featured-products",
-      "blocks": {
-        "product_1": {
-          "type": "product",
-          "settings": {
-            "product": "the-collection-snowboard-liquid"
-          }
-        },
-        "product_2": {
-          "type": "product",
-          "settings": {
-            "product": "the-complete-snowboard"
-          }
-        },
-        "product_3": {
-          "type": "product",
-          "settings": {
-            "product": "the-multi-managed-snowboard"
-          }
-        },
-        "product_4": {
-          "type": "product",
-          "settings": {
-            "product": "the-inventory-not-tracked-snowboard"
-          }
-        }
-      },
-      "block_order": [
-        "product_1",
-        "product_2",
-        "product_3",
-        "product_4"
-      ],
+    "featured_product_showcase": {
+      "type": "featured-product-showcase",
       "settings": {
-        "heading": "Shop Our Complete Collection",
-        "subheading": "Explore our full range of premium products crafted with care and attention to detail",
-        "badge_text": "All Products",
-        "collection": "all",
-        "products_to_show": 12,
-        "columns_desktop": 4,
-        "show_secondary_image": true,
-        "show_vendor": false,
-        "color_scheme": "scheme-1",
-        "padding_top": 60,
-        "padding_bottom": 60
+        "product": "the-compare-at-price-snowboard",
+        "layout": "image-left",
+        "heading_size": "h1",
+        "button_label": "Shop Now",
+        "show_vendor": true,
+        "show_description": true,
+        "show_rating": true,
+        "show_badge": true,
+        "show_thumbnails": true,
+        "show_floating_stats": true,
+        "show_quantity_selector": true,
+        "enable_payment_button": true,
+        "color_scheme": "scheme-3",
+        "padding_top": 80,
+        "padding_bottom": 80
       }
     },
     "featured_products_2": {
@@ -386,6 +386,7 @@
       "settings": {
         "color_scheme": "scheme-5",
         "enable_autoplay": false,
+        "video_url": "https://youtu.be/JMKYPDem8o8?si=vS3TTjd7NDoJc3Fc",
         "enable_loop": false,
         "enable_mute": false,
         "show_controls": true,
@@ -448,6 +449,140 @@
         "padding_top": 60,
         "padding_bottom": 80
       }
+    },
+    "multicolumn_text": {
+      "type": "multicolumn-text",
+      "blocks": {
+        "column_1": {
+          "type": "column",
+          "settings": {
+            "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z\" fill=\"currentColor\"/></svg>",
+            "title": "Premium Materials",
+            "text": "<p>We source only the finest materials from trusted suppliers around the globe. Each component is carefully selected to ensure durability, comfort, and timeless appeal.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_2": {
+          "type": "column",
+          "settings": {
+            "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
+            "title": "Expert Craftsmanship",
+            "text": "<p>Our skilled artisans bring decades of experience to every piece. Traditional techniques meet modern innovation to create products that exceed expectations.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_3": {
+          "type": "column",
+          "settings": {
+            "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z\" fill=\"currentColor\"/></svg>",
+            "title": "Customer First",
+            "text": "<p>Your satisfaction drives everything we do. From personalized service to hassle-free returns, we're committed to making your shopping experience exceptional.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_1",
+        "column_2",
+        "column_3"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "title": "What Sets Us Apart",
+        "heading_size": 40,
+        "subtitle": "Discover the difference that true quality and dedication make",
+        "columns_desktop": "3",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
+    "high_fashion_collage": {
+      "type": "high-fashion-collage",
+      "blocks": {
+        "image_1": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/theme_cover_image.jpg",
+            "size": "large",
+            "heading": "Timeless Elegance",
+            "text": "Discover the art of refined luxury",
+            "text_position": "bottom-left",
+            "text_color": "white",
+            "overlay_opacity": 30
+          }
+        },
+        "text_1": {
+          "type": "text",
+          "settings": {
+            "size": "medium",
+            "icon": "diamond",
+            "heading": "Crafted Excellence",
+            "text": "Where artistry meets precision in every detail"
+          }
+        },
+        "image_2": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Main_c8ff0b5d-c712-429a-be00-b29bd55cbc9d.jpg",
+            "size": "medium",
+            "heading": "Modern Heritage",
+            "text": "Classic designs reimagined",
+            "text_position": "center",
+            "text_color": "white",
+            "overlay_opacity": 35
+          }
+        },
+        "text_2": {
+          "type": "text",
+          "settings": {
+            "size": "medium",
+            "icon": "star",
+            "heading": "Signature Style",
+            "text": "Curated collections that define sophistication"
+          }
+        },
+        "image_3": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Main.jpg",
+            "size": "large",
+            "heading": "Exclusive Collection",
+            "text": "Limited edition pieces for the discerning",
+            "text_position": "bottom-right",
+            "text_color": "white",
+            "overlay_opacity": 25
+          }
+        },
+        "text_3": {
+          "type": "text",
+          "settings": {
+            "size": "medium",
+            "icon": "heart",
+            "heading": "Made to Last",
+            "text": "Exceptional quality that stands the test of time",
+            "button_label": "Explore More"
+          }
+        }
+      },
+      "block_order": [
+        "image_1",
+        "text_1",
+        "image_2",
+        "text_2",
+        "image_3",
+        "text_3"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "badge_text": "Editorial",
+        "heading": "Curated Excellence",
+        "subheading": "A multimedia journey through style and sophistication",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
     }
   },
   "order": [
@@ -455,9 +590,12 @@
     "hero_slider",
     "introduction",
     "featured_products_1",
+    "enhanced_image_text",
     "video_collage",
     "minimal_collections",
-    "featured_products_catalog",
+    "featured_product_showcase",
+    "multicolumn_text",
+    "high_fashion_collage",
     "featured_products_2",
     "video_collage_2",
     "featured_products_3"

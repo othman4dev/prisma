@@ -1,0 +1,364 @@
+{{ 'modern-hero-slider.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'modern-hero-slider.js' | asset_url }}" defer="defer"></script>
+
+{%- style -%}
+  .modern-hero-{{ section.id }} {
+    --text-align: {{ section.settings.text_alignment }};
+    --overlay-opacity: {{ section.settings.overlay_opacity | divided_by: 100.0 }};
+    min-height: {{ section.settings.hero_height }}vh;
+  }
+{%- endstyle -%}
+
+<div
+  class="modern-hero modern-hero-{{ section.id }} color-{{ section.settings.color_scheme }}"
+  data-section-id="{{ section.id }}"
+>
+  <!-- Background Media -->
+  <div class="modern-hero__media">
+    {%- if section.settings.background_type == 'video' and section.settings.video_url != blank -%}
+      {%- liquid
+        assign video_id = section.settings.video_url.id
+        assign video_type = section.settings.video_url.type
+      -%}
+      <div class="modern-hero__video" data-video-type="{{ video_type }}">
+        {%- if video_type == 'youtube' -%}
+          <iframe
+            src="https://www.youtube.com/embed/{{ video_id }}?autoplay=1&mute=1&loop=1&playlist={{ video_id }}&controls=0&rel=0&modestbranding=1&playsinline=1"
+            frameborder="0"
+            allow="autoplay; encrypted-media"
+            allowfullscreen
+            loading="lazy"
+          ></iframe>
+        {%- elsif video_type == 'vimeo' -%}
+          <iframe
+            src="https://player.vimeo.com/video/{{ video_id }}?autoplay=1&muted=1&loop=1&background=1&controls=0"
+            frameborder="0"
+            allow="autoplay; fullscreen"
+            allowfullscreen
+            loading="lazy"
+          ></iframe>
+        {%- endif -%}
+      </div>
+    {%- elsif section.settings.background_image != blank -%}
+      <!-- Single Background Image -->
+      {{
+        section.settings.background_image
+        | image_url: width: 3840
+        | image_tag:
+          loading: 'eager',
+          class: 'modern-hero__image',
+          sizes: '100vw',
+          widths: '375, 550, 750, 1100, 1500, 1780, 2000, 3000, 3840',
+          fetchpriority: 'high'
+      }}
+    {%- else -%}
+      <!-- Fallback gradient -->
+      <div class="modern-hero__image modern-hero__fallback"></div>
+    {%- endif -%}
+
+    <!-- Overlay -->
+    <div class="modern-hero__overlay"><span></span></div>
+
+    <!-- Duplicate media layer for text inversion mask -->
+    <div class="modern-hero__media-mask" aria-hidden="true">
+      {%- if section.settings.background_type == 'video' and section.settings.video_url != blank -%}
+        {%- liquid
+          assign video_id = section.settings.video_url.id
+          assign video_type = section.settings.video_url.type
+        -%}
+        <div class="modern-hero__video" data-video-type="{{ video_type }}">
+          {%- if video_type == 'youtube' -%}
+            <iframe
+              src="https://www.youtube.com/embed/{{ video_id }}?autoplay=1&mute=1&loop=1&playlist={{ video_id }}&controls=0&rel=0&modestbranding=1&playsinline=1"
+              frameborder="0"
+              allow="autoplay; encrypted-media"
+              allowfullscreen
+              loading="lazy"
+            ></iframe>
+          {%- elsif video_type == 'vimeo' -%}
+            <iframe
+              src="https://player.vimeo.com/video/{{ video_id }}?autoplay=1&muted=1&loop=1&background=1&controls=0"
+              frameborder="0"
+              allow="autoplay; fullscreen"
+              allowfullscreen
+              loading="lazy"
+            ></iframe>
+          {%- endif -%}
+        </div>
+      {%- elsif section.settings.background_image != blank -%}
+        {{
+          section.settings.background_image
+          | image_url: width: 3840
+          | image_tag:
+            loading: 'eager',
+            class: 'modern-hero__image',
+            sizes: '100vw',
+            widths: '375, 550, 750, 1100, 1500, 1780, 2000, 3000, 3840'
+        }}
+      {%- else -%}
+        <div class="modern-hero__image modern-hero__fallback"></div>
+      {%- endif -%}
+    </div>
+  </div>
+
+  <!-- Content -->
+  <div class="modern-hero__content-wrapper">
+    <div class="modern-hero__content page-width">
+      {%- if section.settings.subtitle != blank -%}
+        <p class="modern-hero__subtitle">{{ section.settings.subtitle }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.typewriter_phrases != blank -%}
+        <h1 class="modern-hero__heading modern-hero__heading--inverted">
+          <span class="modern-hero__heading-static">{{ section.settings.heading_prefix }}</span>
+          <span
+            class="modern-hero__heading-typewriter"
+            data-phrases="{{ section.settings.typewriter_phrases }}"
+            data-speed="{{ section.settings.typing_speed }}"
+          >
+          </span>
+          <span class="modern-hero__cursor">|</span>
+        </h1>
+      {%- endif -%}
+
+      {%- if section.settings.description != blank -%}
+        <div class="modern-hero__description">{{ section.settings.description }}</div>
+      {%- endif -%}
+
+      {%- if section.settings.button_label != blank -%}
+        <div class="modern-hero__actions">
+          <a href="{{ section.settings.button_link }}" class="modern-hero__button">
+            {{ section.settings.button_label }}
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+
+  <!-- Scroll Down Button -->
+  {%- if section.settings.show_scroll_button -%}
+    <button class="modern-hero__scroll-button" aria-label="Scroll to next section">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 5V19M12 19L5 12M12 19L19 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  {%- endif -%}
+
+  <!-- Bottom Shape -->
+  {%- if section.settings.bottom_shape != 'none' -%}
+    <div class="modern-hero__shape modern-hero__shape--{{ section.settings.bottom_shape }}">
+      {%- if section.settings.bottom_shape == 'wave' -%}
+        <svg viewBox="0 0 1200 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0,0 C150,100 350,0 600,50 C850,100 1050,0 1200,50 L1200,120 L0,120 Z" fill="rgb(var(--color-background))"/>
+        </svg>
+      {%- elsif section.settings.bottom_shape == 'curve' -%}
+        <svg viewBox="0 0 1200 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0,0 Q600,120 1200,0 L1200,120 L0,120 Z" fill="rgb(var(--color-background))"/>
+        </svg>
+      {%- elsif section.settings.bottom_shape == 'angle' -%}
+        <svg viewBox="0 0 1200 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0,0 L600,100 L1200,0 L1200,120 L0,120 Z" fill="rgb(var(--color-background))"/>
+        </svg>
+      {%- elsif section.settings.bottom_shape == 'triangle' -%}
+        <svg viewBox="0 0 1200 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0,120 L600,0 L1200,120 Z" fill="rgb(var(--color-background))"/>
+        </svg>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Modern Hero Slider",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "hero_height",
+      "min": 50,
+      "max": 100,
+      "step": 5,
+      "unit": "vh",
+      "label": "Hero height",
+      "default": 90
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "Text alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "bottom_shape",
+      "label": "Bottom shape",
+      "options": [
+        {
+          "value": "none",
+          "label": "None (Flat)"
+        },
+        {
+          "value": "wave",
+          "label": "Wave"
+        },
+        {
+          "value": "curve",
+          "label": "Curve"
+        },
+        {
+          "value": "angle",
+          "label": "Angle"
+        },
+        {
+          "value": "triangle",
+          "label": "Triangle"
+        }
+      ],
+      "default": "wave"
+    },
+    {
+      "type": "header",
+      "content": "Background"
+    },
+    {
+      "type": "select",
+      "id": "background_type",
+      "label": "Background type",
+      "options": [
+        {
+          "value": "image",
+          "label": "Image"
+        },
+        {
+          "value": "video",
+          "label": "Video"
+        }
+      ],
+      "default": "image",
+      "info": "Choose between a single image or video background"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background image",
+      "info": "Used when background type is set to Image. Recommended: 1920 x 1080px or larger"
+    },
+    {
+      "type": "video_url",
+      "id": "video_url",
+      "label": "Video URL",
+      "default": "https://www.youtube.com/watch?v=D0UnqGm_miA",
+      "accept": ["youtube", "vimeo"],
+      "info": "Used when background type is set to Video. Supports YouTube and Vimeo URLs"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "unit": "%",
+      "label": "Overlay opacity",
+      "default": 40,
+      "info": "Dark overlay for better text readability"
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Welcome To Our Store"
+    },
+    {
+      "type": "text",
+      "id": "heading_prefix",
+      "label": "Heading prefix",
+      "default": "Our Theme is",
+      "info": "Static text before typewriter animation"
+    },
+    {
+      "type": "textarea",
+      "id": "typewriter_phrases",
+      "label": "Typewriter phrases",
+      "default": "Innovative|Creative|Professional|Modern",
+      "info": "Separate phrases with | symbol. These will cycle in typewriter animation."
+    },
+    {
+      "type": "range",
+      "id": "typing_speed",
+      "min": 50,
+      "max": 200,
+      "step": 10,
+      "unit": "ms",
+      "label": "Typing speed",
+      "default": 100
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Get Started"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "header",
+      "content": "Scroll Button"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_scroll_button",
+      "label": "Show scroll down button",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Modern Hero Slider"
+    }
+  ]
+}
+{% endschema %}

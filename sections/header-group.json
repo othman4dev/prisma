@@ -2,10 +2,33 @@
   "name": "t:sections.header.name",
   "type": "header",
   "sections": {
+    "announcement-bar": {
+      "type": "announcement-bar",
+      "announcements": [
+        {
+          "id": 1,
+          "text": "Free shipping on orders over $100!",
+          "link_text": "",
+          "link_url": ""
+        }
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "announcement_text": "Free shipping on orders over $100!",
+        "link_text": "",
+        "link_url": "",
+        "show_close_button": false,
+        "background_color": "#000000",
+        "text_color": "#ffffff",
+        "link_color": "#ffffff",
+        "padding_top": 10,
+        "padding_bottom": 10
+      }
+    },
     "header": {
       "type": "header",
       "settings": {
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-3",
         "logo_position": "middle-left",
         "menu": "main-menu",
         "menu_type_desktop": "dropdown",
@@ -21,6 +44,7 @@
     }
   },
   "order": [
-    "header"
+    "header",
+    "announcement-bar"
   ]
 }
